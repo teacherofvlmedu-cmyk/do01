@@ -1,1281 +1,1281 @@
-!DOCTYPE html
-html lang=uk
-head
-  meta charset=UTF-8
-  meta name=viewport content=width=device-width, initial-scale=1.0
-  meta name=artifact-type content=tool
-  meta name=design-style content=handbook
-  titleПрактична робота до уроку «ДО-01. Поняття документу. Призначення та класифікація документів. Документообіг»title
-  link href=httpsfonts.googleapis.comcss2family=Interwght@400;600;700;800&family=Public+Sanswght@400;600;700;800&display=swap rel=stylesheet
-  script src=httpsunpkg.comlucide@1.43.0distumdlucide.min.jsscript
-  style
-    root {
-      color-scheme light;
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="handbook">
+  <title>Практична робота до уроку «ДО-01. Поняття документу. Призначення та класифікація документів. Документообіг»</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
 
-      --background #ffffff;
-      --surface-container-low #f3f2f1;
-      --surface-container #e8e7e5;
-      --surface-container-high #dbdad9;
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
 
-      --on-surface #0b0c0c;
-      --on-surface-variant #505a5f;
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
 
-      --outline #0b0c0c;
-      --outline-variant #b1b4b6;
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
 
-      --primary #162e51;
-      --on-primary #ffffff;
-      --primary-container #d2e2f1;
-      --on-primary-container #0c2d4a;
-      --secondary #4c2c92;
-      --tertiary #1a569e;
-      --error #d4351c;
-      --on-error #ffffff;
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
 
-      --font-headline 'Inter', 'Public Sans', sans-serif;
-      --font-body 'Inter', 'Public Sans', sans-serif;
-      --font-label 'Inter', 'Public Sans', sans-serif;
+      --font-headline: 'Inter', 'Public Sans', sans-serif;
+      --font-body: 'Inter', 'Public Sans', sans-serif;
+      --font-label: 'Inter', 'Public Sans', sans-serif;
 
-      --rounded 0;
-      --rounded-lg 0;
-      --rounded-full 0;
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
 
-      --top-index-rule 6px solid var(--primary);
-      --inset-rule 5px solid var(--tertiary);
-      --error-rule 5px solid var(--error);
-      --positive-rule 5px solid var(--positive);
-      --warning-rule 5px solid var(--warning);
-      --button-ground 0 2px 0 #091526;
-      --button-ground-secondary 0 2px 0 #858686;
-      --focus-yellow #ffdd00;
-      --focus-ring 3px solid var(--focus-yellow);
-      --focus-bar inset 0 0 0 2px var(--on-surface);
-      --focus-underline 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --error-rule: 5px solid var(--error);
+      --positive-rule: 5px solid var(--positive);
+      --warning-rule: 5px solid var(--warning);
+      --button-ground: 0 2px 0 #091526;
+      --button-ground-secondary: 0 2px 0 #858686;
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
 
-      --positive #00703c;
-      --on-positive #ffffff;
-      --positive-container #e8f5ee;
-      --on-positive-container #004d29;
-      --error-container #fdf2f0;
-      --on-error-container #7f1d0d;
-      --warning #944b00;
-      --warning-container #fff7e6;
-      --focus var(--focus-yellow);
+      --positive: #00703c;
+      --on-positive: #ffffff;
+      --positive-container: #e8f5ee;
+      --on-positive-container: #004d29;
+      --error-container: #fdf2f0;
+      --on-error-container: #7f1d0d;
+      --warning: #944b00;
+      --warning-container: #fff7e6;
+      --focus: var(--focus-yellow);
 
-      --display-size clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem);
-      --headline-size clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
-      --subhead-size clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
-      --body-size clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
-      --label-size 0.75rem;
+      --display-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
 
-      --space-xs 0.25rem;
-      --space-sm 0.5rem;
-      --space-md 1rem;
-      --space-lg 1.5rem;
-      --space-xl 2.5rem;
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
 
-      --ease-out cubic-bezier(0.16, 1, 0.3, 1);
-      --dur-micro 120ms;
-      --dur-short 220ms;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
     }
 
-    , before, after { box-sizing border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
     html, body {
-      overflow-x clip;
-      margin 0;
-      padding 0;
-      background var(--background);
-      color var(--on-surface);
-      font-family var(--font-body);
-      font-size var(--body-size);
-      line-height 1.55;
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
     }
-    header { position static !important; }
+    header { position: static !important; }
 
     button, input, select, textarea {
-      font-family inherit;
-      font-size inherit;
-      color inherit;
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
     }
 
     .page-grid {
-      display grid;
-      grid-template-columns minmax(0, 1fr);
-      gap var(--space-xl);
-      padding var(--space-lg);
-      max-width 1040px;
-      margin 0 auto;
-      overflow hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1040px;
+      margin: 0 auto;
+      overflow: hidden;
     }
-    .page-grid  { min-width 0; }
+    .page-grid * { min-width: 0; }
 
     .index-header {
-      border-top var(--top-index-rule);
-      border-bottom 1px solid var(--on-surface);
-      padding var(--space-sm) 0;
-      display flex;
-      flex-wrap wrap;
-      justify-content space-between;
-      align-items center;
-      gap var(--space-sm);
-      font-family var(--font-label);
-      font-weight 700;
-      font-size var(--label-size);
-      letter-spacing 0.03em;
-      text-transform uppercase;
-      color var(--on-surface);
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--on-surface);
     }
 
     .tag-square {
-      display inline-flex;
-      align-items center;
-      gap var(--space-xs);
-      background var(--primary-container);
-      color var(--on-primary-container);
-      font-family var(--font-label);
-      font-size var(--label-size);
-      font-weight 700;
-      letter-spacing 0.03em;
-      text-transform uppercase;
-      padding var(--space-xs) var(--space-sm);
-      border-radius var(--rounded);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
     }
 
     .tag-square--positive {
-      background var(--positive-container);
-      color var(--on-positive-container);
+      background: var(--positive-container);
+      color: var(--on-positive-container);
     }
 
     .tag-square--error {
-      background var(--error-container);
-      color var(--on-error-container);
+      background: var(--error-container);
+      color: var(--on-error-container);
     }
 
     .tag-square--neutral {
-      background var(--surface-container-low);
-      color var(--on-surface);
-      border 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
     }
 
     .hero-block {
-      display grid;
-      gap var(--space-md);
-      padding-bottom var(--space-lg);
-      border-bottom 1px solid var(--outline-variant);
+      display: grid;
+      gap: var(--space-md);
+      padding-bottom: var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
     }
 
     h1 {
-      margin 0;
-      font-family var(--font-headline);
-      font-weight 800;
-      font-size var(--display-size);
-      line-height 1.12;
-      letter-spacing -0.015em;
-      color var(--on-surface);
-      max-width 44ch;
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+      color: var(--on-surface);
+      max-width: 44ch;
     }
 
     .lede {
-      margin 0;
-      color var(--on-surface);
-      max-width 68ch;
-      font-size var(--subhead-size);
-      line-height 1.5;
+      margin: 0;
+      color: var(--on-surface);
+      max-width: 68ch;
+      font-size: var(--subhead-size);
+      line-height: 1.5;
     }
 
     .meta-strip {
-      display flex;
-      flex-wrap wrap;
-      gap var(--space-lg);
-      padding-top var(--space-xs);
-      font-size 0.875rem;
-      color var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-lg);
+      padding-top: var(--space-xs);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
     }
-    .meta-strip strong { color var(--on-surface); }
+    .meta-strip strong { color: var(--on-surface); }
 
-    .step-section { display grid; gap var(--space-md); }
+    .step-section { display: grid; gap: var(--space-md); }
 
     .step-heading-row {
-      display flex;
-      align-items center;
-      gap var(--space-md);
-      border-bottom 2px solid var(--on-surface);
-      padding-bottom var(--space-sm);
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      border-bottom: 2px solid var(--on-surface);
+      padding-bottom: var(--space-sm);
     }
 
     .step-badge {
-      display inline-flex;
-      align-items center;
-      justify-content center;
-      flex-shrink 0;
-      width 30px;
-      height 30px;
-      background var(--primary);
-      color var(--on-primary);
-      font-weight 800;
-      font-size 0.9375rem;
-      border-radius var(--rounded);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 0.9375rem;
+      border-radius: var(--rounded);
     }
 
     h2 {
-      margin 0;
-      font-family var(--font-headline);
-      font-weight 800;
-      font-size var(--headline-size);
-      line-height 1.2;
-      letter-spacing -0.01em;
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
     }
 
     h3 {
-      margin 0;
-      font-family var(--font-headline);
-      font-weight 700;
-      font-size var(--subhead-size);
-      line-height 1.3;
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
     }
 
     .inset--error {
-      border-left var(--error-rule);
-      background var(--error-container);
-      color var(--on-surface);
-      padding var(--space-md) var(--space-lg);
+      border-left: var(--error-rule);
+      background: var(--error-container);
+      color: var(--on-surface);
+      padding: var(--space-md) var(--space-lg);
     }
 
     .inset--success {
-      border-left var(--positive-rule);
-      background var(--positive-container);
-      color var(--on-positive-container);
-      padding var(--space-md) var(--space-lg);
+      border-left: var(--positive-rule);
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+      padding: var(--space-md) var(--space-lg);
     }
 
     .inset--info {
-      border-left var(--inset-rule);
-      background var(--primary-container);
-      color var(--on-primary-container);
-      padding var(--space-md) var(--space-lg);
+      border-left: var(--inset-rule);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-md) var(--space-lg);
     }
 
     .ref-details {
-      border-left var(--inset-rule);
-      background var(--surface-container-low);
-      padding var(--space-md) var(--space-lg);
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
     }
 
     .ref-details summary {
-      cursor pointer;
-      font-weight 700;
-      color var(--tertiary);
-      display flex;
-      align-items center;
-      gap var(--space-sm);
-      list-style none;
-      min-height 44px;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--tertiary);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      list-style: none;
+      min-height: 44px;
     }
-    .ref-details summary-webkit-details-marker { display none; }
-    .ref-details summaryhover {
-      text-decoration underline;
-      text-underline-offset 3px;
-      text-decoration-thickness 2px;
+    .ref-details summary::-webkit-details-marker { display: none; }
+    .ref-details summary:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 2px;
     }
-    .ref-details summaryfocus-visible {
-      outline none;
-      background var(--focus-yellow);
-      color var(--on-surface);
-      box-shadow var(--focus-underline);
+    .ref-details summary:focus-visible {
+      outline: none;
+      background: var(--focus-yellow);
+      color: var(--on-surface);
+      box-shadow: var(--focus-underline);
     }
 
     .ref-grid {
-      display grid;
-      grid-template-columns repeat(auto-fit, minmax(min(260px, 100%), 1fr));
-      gap var(--space-md);
-      margin-top var(--space-md);
-      padding-top var(--space-md);
-      border-top 1px solid var(--outline-variant);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
     }
 
     .ref-item h4 {
-      margin 0 0 var(--space-xs) 0;
-      font-size 0.9375rem;
-      font-weight 700;
-      color var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--on-surface);
     }
     .ref-item ul {
-      margin 0;
-      padding-left 1.15rem;
-      font-size 0.875rem;
-      color var(--on-surface);
+      margin: 0;
+      padding-left: 1.15rem;
+      font-size: 0.875rem;
+      color: var(--on-surface);
     }
-    .ref-item li + li { margin-top var(--space-xs); }
+    .ref-item li + li { margin-top: var(--space-xs); }
 
-    .field-group { display grid; gap var(--space-xs); }
-    .field-group--error { border-left var(--error-rule); padding-left var(--space-md); }
-    .field-label { font-weight 700; font-size 0.9375rem; color var(--on-surface); display block; }
-    .field-hint { font-size 0.875rem; color var(--on-surface-variant); margin 0; }
-    .field-error-msg { font-size 0.875rem; font-weight 700; color var(--error); margin 0; }
+    .field-group { display: grid; gap: var(--space-xs); }
+    .field-group--error { border-left: var(--error-rule); padding-left: var(--space-md); }
+    .field-label { font-weight: 700; font-size: 0.9375rem; color: var(--on-surface); display: block; }
+    .field-hint { font-size: 0.875rem; color: var(--on-surface-variant); margin: 0; }
+    .field-error-msg { font-size: 0.875rem; font-weight: 700; color: var(--error); margin: 0; }
 
     .text-input,
     .select-input {
-      width 100%;
-      min-height 44px;
-      padding 0.55rem 0.75rem;
-      background var(--background);
-      border 2px solid var(--outline);
-      border-radius var(--rounded);
-      color var(--on-surface);
-      font-size var(--body-size);
-      line-height 1.4;
-      transition background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+      width: 100%;
+      min-height: 44px;
+      padding: 0.55rem 0.75rem;
+      background: var(--background);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      line-height: 1.4;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
     }
 
-    .select-input { padding-right 2.25rem; cursor pointer; }
-    .text-inputhover, .select-inputhover { background var(--surface-container-low); }
-    .text-inputfocus-visible, .select-inputfocus-visible {
-      outline var(--focus-ring);
-      outline-offset 0;
-      box-shadow var(--focus-bar);
-      background var(--background);
+    .select-input { padding-right: 2.25rem; cursor: pointer; }
+    .text-input:hover, .select-input:hover { background: var(--surface-container-low); }
+    .text-input:focus-visible, .select-input:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+      background: var(--background);
     }
-    .select-inputdisabled, .text-inputdisabled {
-      background var(--surface-container-low);
-      color var(--on-surface-variant);
-      border-color var(--outline-variant);
-      cursor not-allowed;
+    .select-input:disabled, .text-input:disabled {
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border-color: var(--outline-variant);
+      cursor: not-allowed;
     }
-    .select-input--correct { background var(--positive-container); border-color var(--positive); }
-    .select-input--incorrect { background var(--error-container); border-color var(--error); }
+    .select-input--correct { background: var(--positive-container); border-color: var(--positive); }
+    .select-input--incorrect { background: var(--error-container); border-color: var(--error); }
 
     .progress-strip {
-      display flex;
-      flex-wrap wrap;
-      justify-content space-between;
-      align-items center;
-      gap var(--space-md);
-      background var(--surface-container-low);
-      border-left var(--inset-rule);
-      padding var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border-left: var(--inset-rule);
+      padding: var(--space-sm) var(--space-md);
     }
 
     .progress-bar-track {
-      flex 1 1 200px;
-      height 10px;
-      background var(--surface-container-high);
-      position relative;
+      flex: 1 1 200px;
+      height: 10px;
+      background: var(--surface-container-high);
+      position: relative;
     }
 
     .progress-bar-fill {
-      height 100%;
-      background var(--tertiary);
-      width 0%;
-      transition width var(--dur-short) var(--ease-out);
+      height: 100%;
+      background: var(--tertiary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
     }
 
-    .doc-list { display grid; gap var(--space-xl); }
+    .doc-list { display: grid; gap: var(--space-xl); }
 
     .doc-block {
-      border-top 3px solid var(--primary);
-      border-bottom 1px solid var(--outline-variant);
-      padding var(--space-lg) 0;
-      display grid;
-      gap var(--space-lg);
-      container-type inline-size;
+      border-top: 3px solid var(--primary);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-lg) 0;
+      display: grid;
+      gap: var(--space-lg);
+      container-type: inline-size;
     }
 
     .doc-header {
-      display flex;
-      flex-wrap wrap;
-      justify-content space-between;
-      align-items flex-start;
-      gap var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
     }
 
-    .doc-title-group { display grid; gap var(--space-xs); }
+    .doc-title-group { display: grid; gap: var(--space-xs); }
     .doc-kicker {
-      font-size var(--label-size);
-      font-weight 700;
-      letter-spacing 0.04em;
-      text-transform uppercase;
-      color var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
     }
 
     .doc-sample-box {
-      border-left var(--inset-rule);
-      background var(--surface-container-low);
-      padding var(--space-md) var(--space-lg);
-      display grid;
-      gap var(--space-sm);
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
     }
 
-    .doc-sample-title { font-weight 700; color var(--on-surface); margin 0; }
-    .doc-sample-desc { margin 0; color var(--on-surface); max-width 72ch; }
-    .doc-sample-context { margin 0; font-size 0.875rem; color var(--on-surface-variant); }
-    .doc-sample-context strong { color var(--on-surface); }
+    .doc-sample-title { font-weight: 700; color: var(--on-surface); margin: 0; }
+    .doc-sample-desc { margin: 0; color: var(--on-surface); max-width: 72ch; }
+    .doc-sample-context { margin: 0; font-size: 0.875rem; color: var(--on-surface-variant); }
+    .doc-sample-context strong { color: var(--on-surface); }
 
     .criteria-grid {
-      display grid;
-      grid-template-columns repeat(2, minmax(0, 1fr));
-      gap var(--space-md) var(--space-lg);
-      align-items start;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md) var(--space-lg);
+      align-items: start;
     }
 
-    @container (max-width 620px) {
-      .criteria-grid { grid-template-columns 1fr; }
+    @container (max-width: 620px) {
+      .criteria-grid { grid-template-columns: 1fr; }
     }
 
-    .criterion-card { display grid; gap var(--space-xs); align-content start; }
-    .criterion-card--wide { grid-column 1  -1; }
+    .criterion-card { display: grid; gap: var(--space-xs); align-content: start; }
+    .criterion-card--wide { grid-column: 1 / -1; }
 
     .feedback-ok {
-      border-left var(--positive-rule);
-      background var(--positive-container);
-      padding var(--space-sm) var(--space-md);
-      margin-top var(--space-xs);
-      font-size 0.875rem;
-      color var(--on-surface);
+      border-left: var(--positive-rule);
+      background: var(--positive-container);
+      padding: var(--space-sm) var(--space-md);
+      margin-top: var(--space-xs);
+      font-size: 0.875rem;
+      color: var(--on-surface);
     }
     .feedback-ok-title {
-      font-weight 700;
-      color var(--on-positive-container);
-      display flex;
-      align-items center;
-      gap var(--space-xs);
-      margin-bottom var(--space-xs);
+      font-weight: 700;
+      color: var(--on-positive-container);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-xs);
     }
 
     .feedback-err {
-      border-left var(--error-rule);
-      background var(--error-container);
-      padding var(--space-sm) var(--space-md);
-      margin-top var(--space-xs);
-      font-size 0.875rem;
-      color var(--on-surface);
-      display grid;
-      gap var(--space-xs);
+      border-left: var(--error-rule);
+      background: var(--error-container);
+      padding: var(--space-sm) var(--space-md);
+      margin-top: var(--space-xs);
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      display: grid;
+      gap: var(--space-xs);
     }
     .feedback-err-title {
-      font-weight 700;
-      color var(--error);
-      display flex;
-      align-items center;
-      gap var(--space-xs);
+      font-weight: 700;
+      color: var(--error);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
     }
-    .feedback-part { margin 0; line-height 1.45; }
-    .feedback-part strong { color var(--on-surface); }
+    .feedback-part { margin: 0; line-height: 1.45; }
+    .feedback-part strong { color: var(--on-surface); }
 
     .actions-bar {
-      display flex;
-      flex-wrap wrap;
-      align-items center;
-      gap var(--space-md);
-      padding-top var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
     }
 
     .cert-toolbar {
-      display flex;
-      flex-wrap wrap;
-      align-items center;
-      gap var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
     }
 
     .recipient-picker {
-      display inline-flex;
-      align-items center;
-      gap var(--space-sm);
-      background var(--surface-container-low);
-      border 2px solid var(--on-surface);
-      padding 0 var(--space-sm);
-      min-height 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      border: 2px solid var(--on-surface);
+      padding: 0 var(--space-sm);
+      min-height: 44px;
     }
 
     .recipient-picker label {
-      font-size 0.8125rem;
-      font-weight 700;
-      text-transform uppercase;
-      letter-spacing 0.03em;
-      color var(--on-surface-variant);
-      white-space nowrap;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--on-surface-variant);
+      white-space: nowrap;
     }
 
     .recipient-picker select {
-      border 0;
-      background transparent;
-      min-height 40px;
-      font-size 0.875rem;
-      font-weight 600;
-      color var(--on-surface);
-      max-width 280px;
-      cursor pointer;
+      border: 0;
+      background: transparent;
+      min-height: 40px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      max-width: 280px;
+      cursor: pointer;
     }
 
-    .recipient-picker selectfocus-visible { outline var(--focus-ring); outline-offset 0; }
+    .recipient-picker select:focus-visible { outline: var(--focus-ring); outline-offset: 0; }
 
     .button {
-      display inline-flex;
-      align-items center;
-      justify-content center;
-      gap var(--space-sm);
-      min-height 44px;
-      padding 0.625rem 1.25rem;
-      font-family var(--font-label);
-      font-weight 600;
-      font-size 1rem;
-      line-height 1.2;
-      border 0;
-      border-radius var(--rounded);
-      cursor pointer;
-      background var(--primary);
-      color var(--on-primary);
-      box-shadow var(--button-ground);
-      transition background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0.625rem 1.25rem;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 1rem;
+      line-height: 1.2;
+      border: 0;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--button-ground);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
     }
-    .buttonhovernot(disabled) { background var(--tertiary); }
-    .buttonactivenot(disabled) { transform translateY(2px); box-shadow none; }
-    .buttonfocus-visible { outline var(--focus-ring); outline-offset 0; box-shadow var(--focus-bar); }
-    .buttondisabled { opacity 0.55; cursor not-allowed; box-shadow none; }
+    .button:hover:not(:disabled) { background: var(--tertiary); }
+    .button:active:not(:disabled) { transform: translateY(2px); box-shadow: none; }
+    .button:focus-visible { outline: var(--focus-ring); outline-offset: 0; box-shadow: var(--focus-bar); }
+    .button:disabled { opacity: 0.55; cursor: not-allowed; box-shadow: none; }
 
     .button--secondary {
-      background var(--surface-container-low);
-      color var(--on-surface);
-      border 1px solid var(--outline-variant);
-      box-shadow var(--button-ground-secondary);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      box-shadow: var(--button-ground-secondary);
     }
-    .button--secondaryhovernot(disabled) { background var(--surface-container); }
+    .button--secondary:hover:not(:disabled) { background: var(--surface-container); }
 
     .modal-backdrop {
-      position fixed;
-      inset 0;
-      background rgba(11, 12, 12, 0.72);
-      display flex;
-      align-items center;
-      justify-content center;
-      padding var(--space-md);
-      z-index 1000;
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 12, 12, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+      z-index: 1000;
     }
 
     .modal-dialog {
-      width 100%;
-      max-width 560px;
-      background var(--background);
-      border 2px solid var(--on-surface);
-      border-top 8px solid var(--primary);
-      padding var(--space-lg);
-      display grid;
-      gap var(--space-md);
-      max-height 92vh;
-      overflow-y auto;
+      width: 100%;
+      max-width: 560px;
+      background: var(--background);
+      border: 2px solid var(--on-surface);
+      border-top: 8px solid var(--primary);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      max-height: 92vh;
+      overflow-y: auto;
     }
 
     .modal-header {
-      display flex;
-      justify-content space-between;
-      align-items flex-start;
-      gap var(--space-md);
-      border-bottom 1px solid var(--outline-variant);
-      padding-bottom var(--space-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
     }
 
-    .modal-fields { display grid; gap var(--space-md); }
+    .modal-fields { display: grid; gap: var(--space-md); }
 
     .figures-row {
-      display grid;
-      grid-template-columns repeat(auto-fit, minmax(min(180px, 100%), 1fr));
-      gap var(--space-md);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
     }
 
     .figure-tile {
-      border-left var(--inset-rule);
-      background var(--surface-container-low);
-      padding var(--space-md);
-      display grid;
-      gap var(--space-xs);
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
     }
 
     .figure-label {
-      font-size var(--label-size);
-      font-weight 700;
-      text-transform uppercase;
-      letter-spacing 0.03em;
-      color var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--on-surface-variant);
     }
 
     .figure-value {
-      font-size var(--headline-size);
-      font-weight 800;
-      font-variant-numeric tabular-nums;
-      color var(--on-surface);
-      line-height 1.15;
+      font-size: var(--headline-size);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.15;
     }
 
-    .figure-note { font-size 0.8125rem; color var(--on-surface-variant); }
+    .figure-note { font-size: 0.8125rem; color: var(--on-surface-variant); }
 
-    .certificate-wrapper { display grid; gap var(--space-lg); margin-top var(--space-md); }
+    .certificate-wrapper { display: grid; gap: var(--space-lg); margin-top: var(--space-md); }
 
     .cert-canvas-box {
-      border 2px solid var(--on-surface);
-      background var(--surface-container-low);
-      padding var(--space-md);
-      display grid;
-      gap var(--space-sm);
+      border: 2px solid var(--on-surface);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
     }
 
-    .cert-canvas-box canvas { width 100%; height auto; display block; background var(--background); }
+    .cert-canvas-box canvas { width: 100%; height: auto; display: block; background: var(--background); }
 
     .certificate-sheet {
-      border 2px solid var(--on-surface);
-      border-top 8px solid var(--primary);
-      background var(--background);
-      padding var(--space-xl);
-      display grid;
-      gap var(--space-lg);
+      border: 2px solid var(--on-surface);
+      border-top: 8px solid var(--primary);
+      background: var(--background);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
     }
 
     .cert-header {
-      display flex;
-      flex-wrap wrap;
-      justify-content space-between;
-      align-items flex-start;
-      gap var(--space-md);
-      border-bottom 2px solid var(--on-surface);
-      padding-bottom var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      border-bottom: 2px solid var(--on-surface);
+      padding-bottom: var(--space-md);
     }
 
     .cert-kicker {
-      font-size var(--label-size);
-      font-weight 700;
-      text-transform uppercase;
-      letter-spacing 0.04em;
-      color var(--tertiary);
-      margin-bottom var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
     }
 
-    .cert-title { margin 0; font-size var(--headline-size); font-weight 800; line-height 1.15; color var(--on-surface); }
-    .cert-subtitle { margin var(--space-xs) 0 0 0; font-size 0.9375rem; color var(--on-surface-variant); }
+    .cert-title { margin: 0; font-size: var(--headline-size); font-weight: 800; line-height: 1.15; color: var(--on-surface); }
+    .cert-subtitle { margin: var(--space-xs) 0 0 0; font-size: 0.9375rem; color: var(--on-surface-variant); }
 
     .cert-summary-list {
-      display grid;
-      grid-template-columns repeat(auto-fit, minmax(min(240px, 100%), 1fr));
-      gap var(--space-md);
-      border-bottom 1px solid var(--outline-variant);
-      padding-bottom var(--space-md);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-md);
     }
 
-    .cert-kv { display grid; gap 2px; }
+    .cert-kv { display: grid; gap: 2px; }
     .cert-kv-label {
-      font-size var(--label-size);
-      font-weight 700;
-      text-transform uppercase;
-      letter-spacing 0.03em;
-      color var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--on-surface-variant);
     }
-    .cert-kv-val { font-size 1rem; font-weight 700; color var(--on-surface); font-variant-numeric tabular-nums; }
+    .cert-kv-val { font-size: 1rem; font-weight: 700; color: var(--on-surface); font-variant-numeric: tabular-nums; }
 
-    .cert-breakdown-table { width 100%; border-collapse collapse; font-size 0.875rem; }
+    .cert-breakdown-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
     .cert-breakdown-table th {
-      text-align left;
-      font-weight 700;
-      padding var(--space-sm);
-      border-bottom 2px solid var(--on-surface);
-      color var(--on-surface);
-      background var(--surface-container-low);
+      text-align: left;
+      font-weight: 700;
+      padding: var(--space-sm);
+      border-bottom: 2px solid var(--on-surface);
+      color: var(--on-surface);
+      background: var(--surface-container-low);
     }
     .cert-breakdown-table td {
-      padding var(--space-sm);
-      border-bottom 1px solid var(--outline-variant);
-      vertical-align top;
-      color var(--on-surface);
+      padding: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      color: var(--on-surface);
     }
     .cert-breakdown-table td.num,
     .cert-breakdown-table th.num {
-      text-align right;
-      font-variant-numeric tabular-nums;
-      white-space nowrap;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
-    .cert-doc-block { border-left var(--inset-rule); padding-left var(--space-md); display grid; gap var(--space-sm); }
-    .cert-doc-head { display flex; flex-wrap wrap; justify-content space-between; align-items baseline; gap var(--space-sm); }
+    .cert-doc-block { border-left: var(--inset-rule); padding-left: var(--space-md); display: grid; gap: var(--space-sm); }
+    .cert-doc-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm); }
 
     .cert-footer {
-      display flex;
-      flex-wrap wrap;
-      justify-content space-between;
-      align-items center;
-      gap var(--space-md);
-      border-top 1px solid var(--outline-variant);
-      padding-top var(--space-md);
-      font-size 0.8125rem;
-      color var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
     }
 
     .sources-footer {
-      border-top 2px solid var(--on-surface);
-      padding-top var(--space-md);
-      font-size 0.875rem;
-      color var(--on-surface-variant);
-      display grid;
-      gap var(--space-xs);
+      border-top: 2px solid var(--on-surface);
+      padding-top: var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      display: grid;
+      gap: var(--space-xs);
     }
-    .sources-footer strong { color var(--on-surface); }
+    .sources-footer strong { color: var(--on-surface); }
 
-    .hidden { display none !important; }
+    .hidden { display: none !important; }
 
-    @media (max-width 640px) {
-      .page-grid { padding var(--space-md); gap var(--space-lg); }
-      .certificate-sheet { padding var(--space-md); }
-      .cert-breakdown-table { display block; overflow-x auto; }
-      .recipient-picker { width 100%; }
-      .recipient-picker select { max-width 100%; width 100%; }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-lg); }
+      .certificate-sheet { padding: var(--space-md); }
+      .cert-breakdown-table { display: block; overflow-x: auto; }
+      .recipient-picker { width: 100%; }
+      .recipient-picker select { max-width: 100%; width: 100%; }
     }
 
     @media print {
-      body { background var(--background); }
-      .no-print { display none !important; }
-      .page-grid { max-width 100%; padding 0; margin 0; }
-      .certificate-wrapper { margin-top 0; }
+      body { background: var(--background); }
+      .no-print { display: none !important; }
+      .page-grid { max-width: 100%; padding: 0; margin: 0; }
+      .certificate-wrapper { margin-top: 0; }
       .certificate-sheet {
-        border 2px solid var(--on-surface);
-        border-top 8px solid var(--primary);
-        padding var(--space-lg);
-        page-break-inside avoid;
+        border: 2px solid var(--on-surface);
+        border-top: 8px solid var(--primary);
+        padding: var(--space-lg);
+        page-break-inside: avoid;
       }
     }
-  style
-head
-body
-  main class=page-grid
-    div class=index-header no-print
-      spanІнформатика · 10–11 класи · Розділ 5 · Підрозділ 1span
-      span class=tag-squareУрок ДО-01 · Завданняspan
-    div
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <div class="index-header no-print">
+      <span>Інформатика · 10–11 класи · Розділ 5 · Підрозділ 1</span>
+      <span class="tag-square">Урок ДО-01 · Завдання</span>
+    </div>
 
-    header class=hero-block no-print
-      h1Практична робота до уроку «ДО-01. Поняття документу. Призначення та класифікація документів. Документообіг»h1
-      p class=lede
-        Завдання класифікаційний аналіз чотирьох типових документів (наказ, заява, довідка, договір) за походженням, місцем виникнення, носієм інформації, строком зберігання та основними функціями.
-      p
-      div class=meta-strip
-        spanstrongМаксимальний бал за завданняstrong 6,0 балів (20 критеріїв · по 1,5 бала за кожен документ)span
-        spanstrongНормативна опораstrong ЗУ «Про інформацію», ЗУ «Про електронні документи та електронний документообіг», ДСТУ 27322023, ДСТУ 41632020, Перелік № 5785span
-      div
+    <header class="hero-block no-print">
+      <h1>Практична робота до уроку «ДО-01. Поняття документу. Призначення та класифікація документів. Документообіг»</h1>
+      <p class="lede">
+        Завдання: класифікаційний аналіз чотирьох типових документів (наказ, заява, довідка, договір) за походженням, місцем виникнення, носієм інформації, строком зберігання та основними функціями.
+      </p>
+      <div class="meta-strip">
+        <span><strong>Максимальний бал за завдання:</strong> 6,0 балів (20 критеріїв · по 1,5 бала за кожен документ)</span>
+        <span><strong>Нормативна опора:</strong> ЗУ «Про інформацію», ЗУ «Про електронні документи та електронний документообіг», ДСТУ 2732:2023, ДСТУ 4163:2020, Перелік № 578/5</span>
+      </div>
 
-      details class=ref-details
-        summary
-          i data-lucide=book-open aria-hidden=true width=18 height=18i
-          spanКороткий довідник уроку ДО-01 (критерії класифікації, функції та строки зберігання)span
-        summary
-        div class=ref-grid
-          div class=ref-item
-            h41. За походженнямh4
-            ul
-              listrongСлужбовийstrong створений організацією, установою чи посадовою особою у процесі службової діяльності (ДСТУ 27322023).li
-              listrongОсобистийstrong створений громадянином поза сферою службових обов’язків (заява, автобіографія).li
-            ul
-          div
-          div class=ref-item
-            h42. За місцем виникнення (відносно установи)h4
-            ul
-              listrongВнутрішнійstrong створюється й діє всередині однієї установи.li
-              listrongВхіднийstrong надходить до установи від інших організацій або громадян.li
-              listrongВихіднийstrong створюється в установі та надсилається зовнішнім адресатам.li
-            ul
-          div
-          div class=ref-item
-            h43. За носієм та 4. Строками (№ 5785)h4
-            ul
-              listrongПаперовийstrong (бланк, власноручний підпис, печатка) або strongЕлектроннийstrong (електронні дані + КЕП  QR-перевірка).li
-              listrongПостійногоstrong статути, річні звіти, протоколи.li
-              listrongТривалого (&gt;10 р.)strong кадрове діловодство (накази з кадрів, особові справи).li
-              listrongТимчасового (≤10 р.)strong поточні довідки, заяви до конкурсу, господарські договори.li
-            ul
-          div
-          div class=ref-item
-            h45. Основні функції документаh4
-            ul
-              listrongІнформаційнаstrong фіксація та передавання відомостей.li
-              listrongСоціальнаstrong облік громадян, освіта, соціальний захист.li
-              listrongКомунікативнаstrong офіційна взаємодія між особами й установами.li
-              listrongПравоваstrong закріплення прав, обов’язків, юридичних фактів.li
-              listrongУправлінськаstrong організація, регулювання й контроль діяльності.li
-            ul
-          div
-        div
-      details
-    header
+      <details class="ref-details">
+        <summary>
+          <i data-lucide="book-open" aria-hidden="true" width="18" height="18"></i>
+          <span>Короткий довідник уроку ДО-01 (критерії класифікації, функції та строки зберігання)</span>
+        </summary>
+        <div class="ref-grid">
+          <div class="ref-item">
+            <h4>1. За походженням</h4>
+            <ul>
+              <li><strong>Службовий:</strong> створений організацією, установою чи посадовою особою у процесі службової діяльності (ДСТУ 2732:2023).</li>
+              <li><strong>Особистий:</strong> створений громадянином поза сферою службових обов’язків (заява, автобіографія).</li>
+            </ul>
+          </div>
+          <div class="ref-item">
+            <h4>2. За місцем виникнення (відносно установи)</h4>
+            <ul>
+              <li><strong>Внутрішній:</strong> створюється й діє всередині однієї установи.</li>
+              <li><strong>Вхідний:</strong> надходить до установи від інших організацій або громадян.</li>
+              <li><strong>Вихідний:</strong> створюється в установі та надсилається зовнішнім адресатам.</li>
+            </ul>
+          </div>
+          <div class="ref-item">
+            <h4>3. За носієм та 4. Строками (№ 578/5)</h4>
+            <ul>
+              <li><strong>Паперовий</strong> (бланк, власноручний підпис, печатка) або <strong>Електронний</strong> (електронні дані + КЕП / QR-перевірка).</li>
+              <li><strong>Постійного:</strong> статути, річні звіти, протоколи.</li>
+              <li><strong>Тривалого (&gt;10 р.):</strong> кадрове діловодство (накази з кадрів, особові справи).</li>
+              <li><strong>Тимчасового (≤10 р.):</strong> поточні довідки, заяви до конкурсу, господарські договори.</li>
+            </ul>
+          </div>
+          <div class="ref-item">
+            <h4>5. Основні функції документа</h4>
+            <ul>
+              <li><strong>Інформаційна:</strong> фіксація та передавання відомостей.</li>
+              <li><strong>Соціальна:</strong> облік громадян, освіта, соціальний захист.</li>
+              <li><strong>Комунікативна:</strong> офіційна взаємодія між особами й установами.</li>
+              <li><strong>Правова:</strong> закріплення прав, обов’язків, юридичних фактів.</li>
+              <li><strong>Управлінська:</strong> організація, регулювання й контроль діяльності.</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+    </header>
 
-    section class=step-section no-print aria-labelledby=task-heading
-      div class=step-heading-row
-        span class=step-badge aria-hidden=true1span
-        h2 id=task-headingКласифікаційний аналіз чотирьох зразків документівh2
-      div
+    <section class="step-section no-print" aria-labelledby="task-heading">
+      <div class="step-heading-row">
+        <span class="step-badge" aria-hidden="true">1</span>
+        <h2 id="task-heading">Класифікаційний аналіз чотирьох зразків документів</h2>
+      </div>
 
-      div class=progress-strip aria-live=polite
-        span id=progress-textstrongПрогрес заповненняstrong обрано 0 із 20 критеріївspan
-        div class=progress-bar-track aria-hidden=true
-          div class=progress-bar-fill id=progress-filldiv
-        div
-      div
+      <div class="progress-strip" aria-live="polite">
+        <span id="progress-text"><strong>Прогрес заповнення:</strong> обрано 0 із 20 критеріїв</span>
+        <div class="progress-bar-track" aria-hidden="true">
+          <div class="progress-bar-fill" id="progress-fill"></div>
+        </div>
+      </div>
 
-      div class=doc-list id=documents-containerdiv
+      <div class="doc-list" id="documents-container"></div>
 
-      div class=inset--error hidden id=validation-banner role=alertdiv
+      <div class="inset--error hidden" id="validation-banner" role="alert"></div>
 
-      div class=actions-bar
-        button type=button class=button id=btn-check onclick=handleFinishClick()
-          i data-lucide=check-square aria-hidden=true width=18 height=18i
-          spanГотово (завершити та перевірити)span
-        button
-        button type=button class=button button--secondary id=btn-reset onclick=resetPractice(this)
-          i data-lucide=rotate-ccw aria-hidden=true width=18 height=18i
-          spanПереробитиspan
-        button
-      div
-    section
+      <div class="actions-bar">
+        <button type="button" class="button" id="btn-check" onclick="handleFinishClick()">
+          <i data-lucide="check-square" aria-hidden="true" width="18" height="18"></i>
+          <span>Готово (завершити та перевірити)</span>
+        </button>
+        <button type="button" class="button button--secondary" id="btn-reset" onclick="resetPractice(this)">
+          <i data-lucide="rotate-ccw" aria-hidden="true" width="18" height="18"></i>
+          <span>Переробити</span>
+        </button>
+      </div>
+    </section>
 
-    section class=step-section hidden id=results-section aria-labelledby=results-heading
-      div class=step-heading-row no-print
-        span class=step-badge aria-hidden=true2span
-        h2 id=results-headingРезультати перевірки та сертифікатh2
-      div
+    <section class="step-section hidden" id="results-section" aria-labelledby="results-heading">
+      <div class="step-heading-row no-print">
+        <span class="step-badge" aria-hidden="true">2</span>
+        <h2 id="results-heading">Результати перевірки та сертифікат</h2>
+      </div>
 
-      div class=figures-row no-print id=summary-figuresdiv
+      <div class="figures-row no-print" id="summary-figures"></div>
 
-      div class=certificate-wrapper
-        div class=cert-toolbar no-print
-          div class=recipient-picker
-            label for=cert-teacher-emailАдресатlabel
-            select id=cert-teacher-email aria-label=Швидкий вибір адресата-вчителя
-              option value=— Оберіть учителя —option
-              option value=valky.liceum.110@gmail.comСосновцев О. О. (valky.liceum.110@gmail.com)option
-              option value=kotelevecz76@gmail.comКотелевець Н. А.option
-              option value=vlad.ovcharenko.tech.111@gmail.comОвчаренко В. В.option
-              option value=inform.fizik2022@gmail.comКозарь А. В.option
-              option value=valky.liceum.109@gmail.comЦікало Т. О.option
-            select
-          div
-          button type=button class=button id=btn-send-teacher onclick=sendCertificateToTeacher()
-            i data-lucide=send aria-hidden=true width=18 height=18i
-            spanНадіслати результат вчителюspan
-          button
-          button type=button class=button button--secondary onclick=downloadCertificatePng()
-            i data-lucide=image aria-hidden=true width=18 height=18i
-            spanЗберегти сертифікат (PNG)span
-          button
-          button type=button class=button button--secondary onclick=downloadCertificateText()
-            i data-lucide=file-text aria-hidden=true width=18 height=18i
-            spanЗавантажити протокол (TXT)span
-          button
-          button type=button class=button button--secondary onclick=printCertificate()
-            i data-lucide=printer aria-hidden=true width=18 height=18i
-            spanРоздрукувати сертифікатspan
-          button
-        div
+      <div class="certificate-wrapper">
+        <div class="cert-toolbar no-print">
+          <div class="recipient-picker">
+            <label for="cert-teacher-email">Адресат:</label>
+            <select id="cert-teacher-email" aria-label="Швидкий вибір адресата-вчителя">
+              <option value="">— Оберіть учителя —</option>
+              <option value="valky.liceum.110@gmail.com">Сосновцев О. О. (valky.liceum.110@gmail.com)</option>
+              <option value="kotelevecz76@gmail.com">Котелевець Н. А.</option>
+              <option value="vlad.ovcharenko.tech.111@gmail.com">Овчаренко В. В.</option>
+              <option value="inform.fizik2022@gmail.com">Козарь А. В.</option>
+              <option value="valky.liceum.109@gmail.com">Цікало Т. О.</option>
+            </select>
+          </div>
+          <button type="button" class="button" id="btn-send-teacher" onclick="sendCertificateToTeacher()">
+            <i data-lucide="send" aria-hidden="true" width="18" height="18"></i>
+            <span>Надіслати результат вчителю</span>
+          </button>
+          <button type="button" class="button button--secondary" onclick="downloadCertificatePng()">
+            <i data-lucide="image" aria-hidden="true" width="18" height="18"></i>
+            <span>Зберегти сертифікат (PNG)</span>
+          </button>
+          <button type="button" class="button button--secondary" onclick="downloadCertificateText()">
+            <i data-lucide="file-text" aria-hidden="true" width="18" height="18"></i>
+            <span>Завантажити протокол (TXT)</span>
+          </button>
+          <button type="button" class="button button--secondary" onclick="printCertificate()">
+            <i data-lucide="printer" aria-hidden="true" width="18" height="18"></i>
+            <span>Роздрукувати сертифікат</span>
+          </button>
+        </div>
 
-        div class=inset--info hidden no-print id=send-status-banner role=status aria-live=politediv
+        <div class="inset--info hidden no-print" id="send-status-banner" role="status" aria-live="polite"></div>
 
-        div class=cert-canvas-box no-print id=cert-canvas-container
-          div class=cert-kv-labelГрафічний сертифікат (попередній перегляд зображення для збереження у PNG та надсилання)div
-          canvas id=certificate-canvascanvas
-        div
+        <div class="cert-canvas-box no-print" id="cert-canvas-container">
+          <div class="cert-kv-label">Графічний сертифікат (попередній перегляд зображення для збереження у PNG та надсилання)</div>
+          <canvas id="certificate-canvas"></canvas>
+        </div>
 
-        div class=certificate-sheet id=certificate-sheet
-          div class=cert-header
-            div
-              div class=cert-kickerІнформатика · 10–11 класи · Основи електронного документообігуdiv
-              h2 class=cert-titleСертифікат проходження практичної роботиh2
-              p class=cert-subtitleПрактична робота до уроку «ДО-01. Поняття документу. Призначення та класифікація документів. Документообіг»p
-            div
-            span class=tag-square id=cert-status-badgeЗавершеноspan
-          div
+        <div class="certificate-sheet" id="certificate-sheet">
+          <div class="cert-header">
+            <div>
+              <div class="cert-kicker">Інформатика · 10–11 класи · Основи електронного документообігу</div>
+              <h2 class="cert-title">Сертифікат проходження практичної роботи</h2>
+              <p class="cert-subtitle">Практична робота до уроку «ДО-01. Поняття документу. Призначення та класифікація документів. Документообіг»</p>
+            </div>
+            <span class="tag-square" id="cert-status-badge">Завершено</span>
+          </div>
 
-          div class=cert-summary-list id=cert-meta-griddiv
-          div id=cert-breakdown-containerdiv
+          <div class="cert-summary-list" id="cert-meta-grid"></div>
+          <div id="cert-breakdown-container"></div>
 
-          div class=cert-footer
-            spanСформовано на основі критеріїв уроку ДО-01, ДСТУ 27322023, ДСТУ 41632020 та Переліку № 5785span
-            span id=cert-id-codespan
-          div
-        div
+          <div class="cert-footer">
+            <span>Сформовано на основі критеріїв уроку ДО-01, ДСТУ 2732:2023, ДСТУ 4163:2020 та Переліку № 578/5</span>
+            <span id="cert-id-code"></span>
+          </div>
+        </div>
 
-        p class=field-hint no-print hidden id=export-status-msg aria-live=politep
-      div
-    section
+        <p class="field-hint no-print hidden" id="export-status-msg" aria-live="polite"></p>
+      </div>
+    </section>
 
-    footer class=sources-footer no-print
-      strongНормативна база та джерела уроку ДО-01strong
-      spanЗакон України «Про інформацію» від 02.10.1992 № 2657-XII (ст. 27) · Закон України «Про електронні документи та електронний документообіг» від 22.05.2003 № 851-IV (ст. 5, 9) · ДСТУ 27322023 «Діловодство й архівна справа. Терміни та визначення понять» · ДСТУ 41632020 «Уніфікована система організаційно-розпорядчої документації. Вимоги до оформлення документів» · Наказ Мін’юсту України № 5785 (Перелік типових документів зі строками зберігання). Офіційний портал законодавства zakon.rada.gov.ua.span
-    footer
-  main
+    <footer class="sources-footer no-print">
+      <strong>Нормативна база та джерела уроку ДО-01:</strong>
+      <span>Закон України «Про інформацію» від 02.10.1992 № 2657-XII (ст. 27) · Закон України «Про електронні документи та електронний документообіг» від 22.05.2003 № 851-IV (ст. 5, 9) · ДСТУ 2732:2023 «Діловодство й архівна справа. Терміни та визначення понять» · ДСТУ 4163:2020 «Уніфікована система організаційно-розпорядчої документації. Вимоги до оформлення документів» · Наказ Мін’юсту України № 578/5 (Перелік типових документів зі строками зберігання). Офіційний портал законодавства: zakon.rada.gov.ua.</span>
+    </footer>
+  </main>
 
-  div class=modal-backdrop hidden no-print id=registration-modal role=dialog aria-modal=true aria-labelledby=modal-reg-title
-    div class=modal-dialog
-      div class=modal-header
-        div
-          span class=tag-square id=modal-score-badgeПідрахунок виконаноspan
-          h2 id=modal-reg-title style=margin-top var(--space-xs);Оформлення сертифікатаh2
-        div
-        button type=button class=button button--secondary onclick=closeRegistrationModal() aria-label=Закрити вікно
-          i data-lucide=x aria-hidden=true width=18 height=18i
-        button
-      div
+  <div class="modal-backdrop hidden no-print" id="registration-modal" role="dialog" aria-modal="true" aria-labelledby="modal-reg-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="tag-square" id="modal-score-badge">Підрахунок виконано</span>
+          <h2 id="modal-reg-title" style="margin-top: var(--space-xs);">Оформлення сертифіката</h2>
+        </div>
+        <button type="button" class="button button--secondary" onclick="closeRegistrationModal()" aria-label="Закрити вікно">
+          <i data-lucide="x" aria-hidden="true" width="18" height="18"></i>
+        </button>
+      </div>
 
-      p class=field-hint
-        Усі 20 критеріїв перевірено. Вкажіть ваші дані для формування іменного сертифіката (ім’я файлу формується за схемою codeДО-01-&lt;Клас&gt;-&lt;Прізвище&gt;-&lt;Ім'я&gt;code без риски між числом і буквою класу).
-      p
+      <p class="field-hint">
+        Усі 20 критеріїв перевірено. Вкажіть ваші дані для формування іменного сертифіката (ім’я файлу формується за схемою <code>ДО-01-&lt;Клас&gt;-&lt;Прізвище&gt;-&lt;Ім'я&gt;</code> без риски між числом і буквою класу).
+      </p>
 
-      div class=modal-fields
-        div class=field-group id=group-student-group
-          label class=field-label for=input-student-group1. Клас  навчальна група label
-          input
-            class=text-input
-            type=text
-            id=input-student-group
-            placeholder=Наприклад 10-В або 10В
-            oninput=clearModalFieldErrors()
-          
-          p class=field-error-msg hidden id=error-student-groupp
-        div
+      <div class="modal-fields">
+        <div class="field-group" id="group-student-group">
+          <label class="field-label" for="input-student-group">1. Клас / навчальна група *</label>
+          <input
+            class="text-input"
+            type="text"
+            id="input-student-group"
+            placeholder="Наприклад: 10-В або 10В"
+            oninput="clearModalFieldErrors()"
+          >
+          <p class="field-error-msg hidden" id="error-student-group"></p>
+        </div>
 
-        div class=field-group id=group-student-name
-          label class=field-label for=input-student-name2. Прізвище та ім’я учня label
-          input
-            class=text-input
-            type=text
-            id=input-student-name
-            autocomplete=name
-            placeholder=Наприклад Школяр Іван
-            oninput=clearModalFieldErrors()
-          
-          p class=field-error-msg hidden id=error-student-namep
-        div
+        <div class="field-group" id="group-student-name">
+          <label class="field-label" for="input-student-name">2. Прізвище та ім’я учня *</label>
+          <input
+            class="text-input"
+            type="text"
+            id="input-student-name"
+            autocomplete="name"
+            placeholder="Наприклад: Школяр Іван"
+            oninput="clearModalFieldErrors()"
+          >
+          <p class="field-error-msg hidden" id="error-student-name"></p>
+        </div>
 
-        div class=field-group id=group-teacher-email
-          label class=field-label for=input-teacher-email3. Адресат (учитель)label
-          select class=select-input id=input-teacher-email name=teacherEmail
-            option value=— Оберіть учителя (необов’язково для перегляду) —option
-            option value=valky.liceum.110@gmail.comСосновцев Олександр Олексійович (valky.liceum.110@gmail.com)option
-            option value=kotelevecz76@gmail.comКотелевець Надія Андріївнаoption
-            option value=vlad.ovcharenko.tech.111@gmail.comОвчаренко Владислав Вячеславовичoption
-            option value=inform.fizik2022@gmail.comКозарь Андрій Вікторовичoption
-            option value=valky.liceum.109@gmail.comЦікало Тетяна Олексіївнаoption
-          select
-          p class=field-error-msg hidden id=error-teacher-emailp
-        div
-      div
+        <div class="field-group" id="group-teacher-email">
+          <label class="field-label" for="input-teacher-email">3. Адресат (учитель)</label>
+          <select class="select-input" id="input-teacher-email" name="teacherEmail">
+            <option value="">— Оберіть учителя (необов’язково для перегляду) —</option>
+            <option value="valky.liceum.110@gmail.com">Сосновцев Олександр Олексійович (valky.liceum.110@gmail.com)</option>
+            <option value="kotelevecz76@gmail.com">Котелевець Надія Андріївна</option>
+            <option value="vlad.ovcharenko.tech.111@gmail.com">Овчаренко Владислав Вячеславович</option>
+            <option value="inform.fizik2022@gmail.com">Козарь Андрій Вікторович</option>
+            <option value="valky.liceum.109@gmail.com">Цікало Тетяна Олексіївна</option>
+          </select>
+          <p class="field-error-msg hidden" id="error-teacher-email"></p>
+        </div>
+      </div>
 
-      div class=actions-bar
-        button type=button class=button id=btn-confirm-registration onclick=confirmRegistrationAndShowCertificate()
-          i data-lucide=award aria-hidden=true width=18 height=18i
-          spanСформувати сертифікатspan
-        button
-        button type=button class=button button--secondary onclick=closeRegistrationModal()
-          spanСкасуватиspan
-        button
-      div
-    div
-  div
+      <div class="actions-bar">
+        <button type="button" class="button" id="btn-confirm-registration" onclick="confirmRegistrationAndShowCertificate()">
+          <i data-lucide="award" aria-hidden="true" width="18" height="18"></i>
+          <span>Сформувати сертифікат</span>
+        </button>
+        <button type="button" class="button button--secondary" onclick="closeRegistrationModal()">
+          <span>Скасувати</span>
+        </button>
+      </div>
+    </div>
+  </div>
 
-  script
-    const WORK_CODE = ДО-01;
-    const GAS_WEB_APP_URL = httpsscript.google.commacrossAKfycbx_BPuEsDq2acZz-Wx314ERO6j-Qtw06-2kk6RuHnYdgjlqkYyFrCGguAtt7nBiJvKCzwexec;
-    const MAX_TOTAL_BYTES = 15  1024  1024;
-    const TEACHER_EMAIL_STORAGE_KEY = do01_teacher_email;
+  <script>
+    const WORK_CODE = "ДО-01";
+    const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbx_BPuEsDq2acZz-Wx314ERO6j-Qtw06-2kk6RuHnYdgjlqkYyFrCGguAtt7nBiJvKCzw/exec";
+    const MAX_TOTAL_BYTES = 15 * 1024 * 1024;
+    const TEACHER_EMAIL_STORAGE_KEY = "do01_teacher_email";
     const ALLOWED_TEACHER_EMAILS = [
-      valky.liceum.110@gmail.com,
-      kotelevecz76@gmail.com,
-      vlad.ovcharenko.tech.111@gmail.com,
-      inform.fizik2022@gmail.com,
-      valky.liceum.109@gmail.com
+      "valky.liceum.110@gmail.com",
+      "kotelevecz76@gmail.com",
+      "vlad.ovcharenko.tech.111@gmail.com",
+      "inform.fizik2022@gmail.com",
+      "valky.liceum.109@gmail.com"
     ];
 
     const CRITERIA_META = [
       {
-        key origin,
-        label 1. За походженням,
-        options [
-          { value Службовий, label Службовий },
-          { value Особистий, label Особистий }
+        key: "origin",
+        label: "1. За походженням",
+        options: [
+          { value: "Службовий", label: "Службовий" },
+          { value: "Особистий", label: "Особистий" }
         ]
       },
       {
-        key direction,
-        label 2. За місцем виникнення (руху),
-        options [
-          { value Внутрішній, label Внутрішній },
-          { value Вхідний, label Вхідний },
-          { value Вихідний, label Вихідний }
+        key: "direction",
+        label: "2. За місцем виникнення (руху)",
+        options: [
+          { value: "Внутрішній", label: "Внутрішній" },
+          { value: "Вхідний", label: "Вхідний" },
+          { value: "Вихідний", label: "Вихідний" }
         ]
       },
       {
-        key medium,
-        label 3. За носієм інформації,
-        options [
-          { value Паперовий, label Паперовий },
-          { value Електронний, label Електронний }
+        key: "medium",
+        label: "3. За носієм інформації",
+        options: [
+          { value: "Паперовий", label: "Паперовий" },
+          { value: "Електронний", label: "Електронний" }
         ]
       },
       {
-        key retention,
-        label 4. За строком зберігання (Перелік № 5785),
-        options [
-          { value Постійний, label Постійного зберігання },
-          { value Тривалий, label Тривалого зберігання (понад 10 років) },
-          { value Тимчасовий, label Тимчасового зберігання (до 10 років включно) }
+        key: "retention",
+        label: "4. За строком зберігання (Перелік № 578/5)",
+        options: [
+          { value: "Постійний", label: "Постійного зберігання" },
+          { value: "Тривалий", label: "Тривалого зберігання (понад 10 років)" },
+          { value: "Тимчасовий", label: "Тимчасового зберігання (до 10 років включно)" }
         ]
       },
       {
-        key functions,
-        label 5. Основні функції документа,
-        wide true,
-        options [
-          { value Управлінська та інформаційна, label Управлінська та інформаційна },
-          { value Комунікативна та правова, label Комунікативна та правова },
-          { value Інформаційна та соціальна, label Інформаційна та соціальна },
-          { value Правова та комунікативна, label Правова та комунікативна },
-          { value Соціальна та управлінська, label Соціальна та управлінська },
-          { value Управлінська та комунікативна, label Управлінська та комунікативна }
+        key: "functions",
+        label: "5. Основні функції документа",
+        wide: true,
+        options: [
+          { value: "Управлінська та інформаційна", label: "Управлінська та інформаційна" },
+          { value: "Комунікативна та правова", label: "Комунікативна та правова" },
+          { value: "Інформаційна та соціальна", label: "Інформаційна та соціальна" },
+          { value: "Правова та комунікативна", label: "Правова та комунікативна" },
+          { value: "Соціальна та управлінська", label: "Соціальна та управлінська" },
+          { value: "Управлінська та комунікативна", label: "Управлінська та комунікативна" }
         ]
       }
     ];
 
     const DOCUMENTS = [
       {
-        id nakaz,
-        indexLabel Зразок 1 із 4,
-        title Наказ,
-        sampleName Паперовий наказ директора ліцею № 18-ктр з кадрових питань (про прийняття на роботу вчителя інформатики),
-        sampleDesc Документ складено на паперовому бланку закладу освіти згідно з вимогами ДСТУ 41632020, підписано власноручним підписом директора та скріплено печаткою. Регламентує прийняття працівника на посаду в цьому ліцеї.,
-        sampleContext Позиція аналізу стосовно ліцею як установи, в якій видано документ.,
-        answers {
-          origin Службовий,
-          direction Внутрішній,
-          medium Паперовий,
-          retention Тривалий,
-          functions Управлінська та інформаційна
+        id: "nakaz",
+        indexLabel: "Зразок 1 із 4",
+        title: "Наказ",
+        sampleName: "Паперовий наказ директора ліцею № 18-к/тр з кадрових питань (про прийняття на роботу вчителя інформатики)",
+        sampleDesc: "Документ складено на паперовому бланку закладу освіти згідно з вимогами ДСТУ 4163:2020, підписано власноручним підписом директора та скріплено печаткою. Регламентує прийняття працівника на посаду в цьому ліцеї.",
+        sampleContext: "Позиція аналізу: стосовно ліцею як установи, в якій видано документ.",
+        answers: {
+          origin: "Службовий",
+          direction: "Внутрішній",
+          medium: "Паперовий",
+          retention: "Тривалий",
+          functions: "Управлінська та інформаційна"
         },
-        explanations {
-          origin {
-            correctWhy Згідно зі сценарієм уроку ДО-01 та ДСТУ 27322023 службовим є офіційний документ, створений юридичною особою або посадовою особою у процесі її діяльності.,
-            wrongReasons {
-              Особистий Особисті документи створюються громадянами поза службовими обов’язками. Директор підписує наказ як керівник установи.
+        explanations: {
+          origin: {
+            correctWhy: "Згідно зі сценарієм уроку ДО-01 та ДСТУ 2732:2023 службовим є офіційний документ, створений юридичною особою або посадовою особою у процесі її діяльності.",
+            wrongReasons: {
+              "Особистий": "Особисті документи створюються громадянами поза службовими обов’язками. Директор підписує наказ як керівник установи."
             }
           },
-          direction {
-            correctWhy Наказ по ліцею створюється, реєструється та діє всередині закладу освіти, тому є внутрішнім документом.,
-            wrongReasons {
-              Вхідний Вхідні документи надходять до установи ззовні.,
-              Вихідний Вихідні документи надсилаються зовнішнім адресатам.
+          direction: {
+            correctWhy: "Наказ по ліцею створюється, реєструється та діє всередині закладу освіти, тому є внутрішнім документом.",
+            wrongReasons: {
+              "Вхідний": "Вхідні документи надходять до установи ззовні.",
+              "Вихідний": "Вихідні документи надсилаються зовнішнім адресатам."
             }
           },
-          medium {
-            correctWhy Паперовий бланк, власноручний підпис і печатка відповідають паперовому носію.,
-            wrongReasons {
-              Електронний Електронний документ містить електронні дані та КЕП; у зразку оформлено паперовий примірник.
+          medium: {
+            correctWhy: "Паперовий бланк, власноручний підпис і печатка відповідають паперовому носію.",
+            wrongReasons: {
+              "Електронний": "Електронний документ містить електронні дані та КЕП; у зразку оформлено паперовий примірник."
             }
           },
-          retention {
-            correctWhy За Переліком № 5785 накази з кадрових питань про прийняття на роботу належать до тривалого зберігання (понад 10 років).,
-            wrongReasons {
-              Постійний Постійно зберігаються статути, річні звіти, протоколи.,
-              Тимчасовий Тимчасові строки стосуються оперативних кадрових наказів (наприклад, відпусток).
+          retention: {
+            correctWhy: "За Переліком № 578/5 накази з кадрових питань про прийняття на роботу належать до тривалого зберігання (понад 10 років).",
+            wrongReasons: {
+              "Постійний": "Постійно зберігаються статути, річні звіти, протоколи.",
+              "Тимчасовий": "Тимчасові строки стосуються оперативних кадрових наказів (наприклад, відпусток)."
             }
           },
-          functions {
-            correctWhy Наказ — розпорядчий акт керівника, тому поєднує управлінську та інформаційну функції.,
-            wrongReasons {
-              Комунікативна та правова Характерніше для звернень або угод сторін.,
-              Інформаційна та соціальна Не відображає розпорядчої природи наказу.,
-              Правова та комунікативна Ближче до двостороннього договору.,
-              Соціальна та управлінська Не передає первинну інформаційно-розпорядчу суть наказу.,
-              Управлінська та комунікативна Наказ фіксує рішення керівництва (інформаційна функція), а не діалог сторін.
+          functions: {
+            correctWhy: "Наказ — розпорядчий акт керівника, тому поєднує управлінську та інформаційну функції.",
+            wrongReasons: {
+              "Комунікативна та правова": "Характерніше для звернень або угод сторін.",
+              "Інформаційна та соціальна": "Не відображає розпорядчої природи наказу.",
+              "Правова та комунікативна": "Ближче до двостороннього договору.",
+              "Соціальна та управлінська": "Не передає первинну інформаційно-розпорядчу суть наказу.",
+              "Управлінська та комунікативна": "Наказ фіксує рішення керівництва (інформаційна функція), а не діалог сторін."
             }
           }
         }
       },
       {
-        id zayava,
-        indexLabel Зразок 2 із 4,
-        title Заява,
-        sampleName Електронна заява вступника про допуск до участі у конкурсному відборі до закладу вищої освіти,
-        sampleDesc Документ сформовано абітурієнтом в електронній формі, засвідчено КЕП та подано через електронний кабінет вступника до приймальної комісії університету.,
-        sampleContext Позиція аналізу стосовно приймальної комісії університету як адресата, що отримує та реєструє заяву.,
-        answers {
-          origin Особистий,
-          direction Вхідний,
-          medium Електронний,
-          retention Тимчасовий,
-          functions Комунікативна та правова
+        id: "zayava",
+        indexLabel: "Зразок 2 із 4",
+        title: "Заява",
+        sampleName: "Електронна заява вступника про допуск до участі у конкурсному відборі до закладу вищої освіти",
+        sampleDesc: "Документ сформовано абітурієнтом в електронній формі, засвідчено КЕП та подано через електронний кабінет вступника до приймальної комісії університету.",
+        sampleContext: "Позиція аналізу: стосовно приймальної комісії університету як адресата, що отримує та реєструє заяву.",
+        answers: {
+          origin: "Особистий",
+          direction: "Вхідний",
+          medium: "Електронний",
+          retention: "Тимчасовий",
+          functions: "Комунікативна та правова"
         },
-        explanations {
-          origin {
-            correctWhy Заява вступника подається громадянином поза службовими обов’язками — це особистий документ.,
-            wrongReasons {
-              Службовий Службові документи створюються установами чи посадовими особами під час виконання обов’язків.
+        explanations: {
+          origin: {
+            correctWhy: "Заява вступника подається громадянином поза службовими обов’язками — це особистий документ.",
+            wrongReasons: {
+              "Службовий": "Службові документи створюються установами чи посадовими особами під час виконання обов’язків."
             }
           },
-          direction {
-            correctWhy Для університету-адресата заява, що надійшла ззовні, є вхідним документом.,
-            wrongReasons {
-              Внутрішній Внутрішні документи створюються підрозділами самої установи.,
-              Вихідний Вихідним документ є для відправника, а не для приймальної комісії.
+          direction: {
+            correctWhy: "Для університету-адресата заява, що надійшла ззовні, є вхідним документом.",
+            wrongReasons: {
+              "Внутрішній": "Внутрішні документи створюються підрозділами самої установи.",
+              "Вихідний": "Вихідним документ є для відправника, а не для приймальної комісії."
             }
           },
-          medium {
-            correctWhy Електронна форма з КЕП відповідає електронному носію.,
-            wrongReasons {
-              Паперовий Документ сформовано й засвідчено в електронному кабінеті без паперового оригіналу.
+          medium: {
+            correctWhy: "Електронна форма з КЕП відповідає електронному носію.",
+            wrongReasons: {
+              "Паперовий": "Документ сформовано й засвідчено в електронному кабінеті без паперового оригіналу."
             }
           },
-          retention {
-            correctWhy Конкурсні заяви вступників за Переліком № 5785 належать до тимчасового зберігання.,
-            wrongReasons {
-              Постійний Не є документом НАФ постійного зберігання.,
-              Тривалий Тривале зберігання стосується особових справ працівників, а не окремих заяв до конкурсу.
+          retention: {
+            correctWhy: "Конкурсні заяви вступників за Переліком № 578/5 належать до тимчасового зберігання.",
+            wrongReasons: {
+              "Постійний": "Не є документом НАФ постійного зберігання.",
+              "Тривалий": "Тривале зберігання стосується особових справ працівників, а не окремих заяв до конкурсу."
             }
           },
-          functions {
-            correctWhy Заява реалізує комунікативну взаємодію та запускає правову процедуру допуску.,
-            wrongReasons {
-              Управлінська та інформаційна Вступник не здійснює адміністративного управління ЗВО.,
-              Інформаційна та соціальна Точніше описує довідки чи свідоцтва.,
-              Правова та комунікативна Для заяви-звернення первинною є комунікативна складова.,
-              Соціальна та управлінська Відсутня управлінська функція.,
-              Управлінська та комунікативна Відсутня управлінська функція.
+          functions: {
+            correctWhy: "Заява реалізує комунікативну взаємодію та запускає правову процедуру допуску.",
+            wrongReasons: {
+              "Управлінська та інформаційна": "Вступник не здійснює адміністративного управління ЗВО.",
+              "Інформаційна та соціальна": "Точніше описує довідки чи свідоцтва.",
+              "Правова та комунікативна": "Для заяви-звернення первинною є комунікативна складова.",
+              "Соціальна та управлінська": "Відсутня управлінська функція.",
+              "Управлінська та комунікативна": "Відсутня управлінська функція."
             }
           }
         }
       },
       {
-        id dovidka,
-        indexLabel Зразок 3 із 4,
-        title Довідка,
-        sampleName Електронна довідка з місця навчання учня 11 класу з КЕП керівника та QR-кодом,
-        sampleDesc Документ сформовано уповноваженою особою ліцею у вигляді електронного PDF-файлу з КЕП і QR-кодом перевірки та надано для подання до ЦНАП.,
-        sampleContext Позиція аналізу стосовно ліцею як установи, що створила і видала довідку.,
-        answers {
-          origin Службовий,
-          direction Вихідний,
-          medium Електронний,
-          retention Тимчасовий,
-          functions Інформаційна та соціальна
+        id: "dovidka",
+        indexLabel: "Зразок 3 із 4",
+        title: "Довідка",
+        sampleName: "Електронна довідка з місця навчання учня 11 класу з КЕП керівника та QR-кодом",
+        sampleDesc: "Документ сформовано уповноваженою особою ліцею у вигляді електронного PDF-файлу з КЕП і QR-кодом перевірки та надано для подання до ЦНАП.",
+        sampleContext: "Позиція аналізу: стосовно ліцею як установи, що створила і видала довідку.",
+        answers: {
+          origin: "Службовий",
+          direction: "Вихідний",
+          medium: "Електронний",
+          retention: "Тимчасовий",
+          functions: "Інформаційна та соціальна"
         },
-        explanations {
-          origin {
-            correctWhy Довідку видає уповноважена посадова особа ліцею у межах службової діяльності.,
-            wrongReasons {
-              Особистий Складається і підписується КЕП закладу освіти, а не приватним громадянином.
+        explanations: {
+          origin: {
+            correctWhy: "Довідку видає уповноважена посадова особа ліцею у межах службової діяльності.",
+            wrongReasons: {
+              "Особистий": "Складається і підписується КЕП закладу освіти, а не приватним громадянином."
             }
           },
-          direction {
-            correctWhy Документ створено в ліцеї для зовнішнього адресата (ЦНАП) — це вихідний документ.,
-            wrongReasons {
-              Внутрішній Призначений для передавання за межі закладу.,
-              Вхідний Вхідним він буде для ЦНАП, але аналіз ведеться з позиції ліцею.
+          direction: {
+            correctWhy: "Документ створено в ліцеї для зовнішнього адресата (ЦНАП) — це вихідний документ.",
+            wrongReasons: {
+              "Внутрішній": "Призначений для передавання за межі закладу.",
+              "Вхідний": "Вхідним він буде для ЦНАП, але аналіз ведеться з позиції ліцею."
             }
           },
-          medium {
-            correctWhy PDF-файл із КЕП і QR-кодом — електронний носій інформації.,
-            wrongReasons {
-              Паперовий Паперовий примірник у зразку не оформлювався.
+          medium: {
+            correctWhy: "PDF-файл із КЕП і QR-кодом — електронний носій інформації.",
+            wrongReasons: {
+              "Паперовий": "Паперовий примірник у зразку не оформлювався."
             }
           },
-          retention {
-            correctWhy Довідки з місця навчання мають тимчасовий строк зберігання (зазвичай 1–3 роки).,
-            wrongReasons {
-              Постійний Не має постійної архівної цінності.,
-              Тривалий Не зберігається у кадрових архівах понад 10 років.
+          retention: {
+            correctWhy: "Довідки з місця навчання мають тимчасовий строк зберігання (зазвичай 1–3 роки).",
+            wrongReasons: {
+              "Постійний": "Не має постійної архівної цінності.",
+              "Тривалий": "Не зберігається у кадрових архівах понад 10 років."
             }
           },
-          functions {
-            correctWhy Довідка фіксує факт (інформаційна) для освітньо-соціальних потреб (соціальна).,
-            wrongReasons {
-              Управлінська та інформаційна Не містить розпорядчих норм.,
-              Комунікативна та правова Характерніше для звернень або договорів.,
-              Правова та комунікативна Довідка не є двосторонньою угодою.,
-              Соціальна та управлінська Відсутня управлінська функція.,
-              Управлінська та комунікативна Не відповідає суті довідки.
+          functions: {
+            correctWhy: "Довідка фіксує факт (інформаційна) для освітньо-соціальних потреб (соціальна).",
+            wrongReasons: {
+              "Управлінська та інформаційна": "Не містить розпорядчих норм.",
+              "Комунікативна та правова": "Характерніше для звернень або договорів.",
+              "Правова та комунікативна": "Довідка не є двосторонньою угодою.",
+              "Соціальна та управлінська": "Відсутня управлінська функція.",
+              "Управлінська та комунікативна": "Не відповідає суті довідки."
             }
           }
         }
       },
       {
-        id dogovir,
-        indexLabel Зразок 4 із 4,
-        title Договір,
-        sampleName Паперовий договір про надання інформаційно-технічних послуг між ліцеєм та IT-компанією,
-        sampleDesc Двосторонній договір укладено в паперовій формі з підписами керівників та печатками обох юридичних осіб. Примірник оформлено IT-компанією та надіслано до ліцею.,
-        sampleContext Позиція аналізу стосовно ліцею як установи, що отримала цей примірник від зовнішнього партнера.,
-        answers {
-          origin Службовий,
-          direction Вхідний,
-          medium Паперовий,
-          retention Тимчасовий,
-          functions Правова та комунікативна
+        id: "dogovir",
+        indexLabel: "Зразок 4 із 4",
+        title: "Договір",
+        sampleName: "Паперовий договір про надання інформаційно-технічних послуг між ліцеєм та IT-компанією",
+        sampleDesc: "Двосторонній договір укладено в паперовій формі з підписами керівників та печатками обох юридичних осіб. Примірник оформлено IT-компанією та надіслано до ліцею.",
+        sampleContext: "Позиція аналізу: стосовно ліцею як установи, що отримала цей примірник від зовнішнього партнера.",
+        answers: {
+          origin: "Службовий",
+          direction: "Вхідний",
+          medium: "Паперовий",
+          retention: "Тимчасовий",
+          functions: "Правова та комунікативна"
         },
-        explanations {
-          origin {
-            correctWhy Договір укладено юридичними особами у сфері службової діяльності.,
-            wrongReasons {
-              Особистий Сторонами є установикомпанії, а не приватні громадяни.
+        explanations: {
+          origin: {
+            correctWhy: "Договір укладено юридичними особами у сфері службової діяльності.",
+            wrongReasons: {
+              "Особистий": "Сторонами є установи/компанії, а не приватні громадяни."
             }
           },
-          direction {
-            correctWhy Примірник надійшов до ліцею від партнера — для ліцею це вхідний документ.,
-            wrongReasons {
-              Внутрішній Регулює відносини між двома організаціями.,
-              Вихідний Вихідним він був для IT-компанії.
+          direction: {
+            correctWhy: "Примірник надійшов до ліцею від партнера — для ліцею це вхідний документ.",
+            wrongReasons: {
+              "Внутрішній": "Регулює відносини між двома організаціями.",
+              "Вихідний": "Вихідним він був для IT-компанії."
             }
           },
-          medium {
-            correctWhy Паперова форма з власноручними підписами та печатками — паперовий носій.,
-            wrongReasons {
-              Електронний Оформлено на папері без КЕП.
+          medium: {
+            correctWhy: "Паперова форма з власноручними підписами та печатками — паперовий носій.",
+            wrongReasons: {
+              "Електронний": "Оформлено на папері без КЕП."
             }
           },
-          retention {
-            correctWhy Господарські договори про надання послуг мають тимчасовий строк зберігання.,
-            wrongReasons {
-              Постійний Поточні сервісні договори не зберігаються постійно.,
-              Тривалий Зазвичай не застосовується до разових технічних договорів.
+          retention: {
+            correctWhy: "Господарські договори про надання послуг мають тимчасовий строк зберігання.",
+            wrongReasons: {
+              "Постійний": "Поточні сервісні договори не зберігаються постійно.",
+              "Тривалий": "Зазвичай не застосовується до разових технічних договорів."
             }
           },
-          functions {
-            correctWhy Договір встановлює взаємні права та обов’язки (правова) через узгодження умов (комунікативна).,
-            wrongReasons {
-              Управлінська та інформаційна Описує односторонній наказ.,
-              Комунікативна та правова Для договору первинною є правова функція.,
-              Інформаційна та соціальна Характерніше для довідок.,
-              Соціальна та управлінська Не відповідає правовій природі договору.,
-              Управлінська та комунікативна Не є актом адміністративного підпорядкування.
+          functions: {
+            correctWhy: "Договір встановлює взаємні права та обов’язки (правова) через узгодження умов (комунікативна).",
+            wrongReasons: {
+              "Управлінська та інформаційна": "Описує односторонній наказ.",
+              "Комунікативна та правова": "Для договору первинною є правова функція.",
+              "Інформаційна та соціальна": "Характерніше для довідок.",
+              "Соціальна та управлінська": "Не відповідає правовій природі договору.",
+              "Управлінська та комунікативна": "Не є актом адміністративного підпорядкування."
             }
           }
         }
       }
     ];
 
-    const TOTAL_CRITERIA = DOCUMENTS.length  CRITERIA_META.length;
+    const TOTAL_CRITERIA = DOCUMENTS.length * CRITERIA_META.length;
     const MAX_TASK_POINTS = 6.0;
 
     function createEmptyAnswers() {
       return {
-        nakaz { origin , direction , medium , retention , functions  },
-        zayava { origin , direction , medium , retention , functions  },
-        dovidka { origin , direction , medium , retention , functions  },
-        dogovir { origin , direction , medium , retention , functions  }
+        nakaz: { origin: "", direction: "", medium: "", retention: "", functions: "" },
+        zayava: { origin: "", direction: "", medium: "", retention: "", functions: "" },
+        dovidka: { origin: "", direction: "", medium: "", retention: "", functions: "" },
+        dogovir: { origin: "", direction: "", medium: "", retention: "", functions: "" }
       };
     }
 
     let appState = {
-      fullName ,
-      studentClass ,
-      teacherEmail ,
-      answers createEmptyAnswers(),
-      isChecked false,
-      checkedDateIso 
+      fullName: "",
+      studentClass: "",
+      teacherEmail: "",
+      answers: createEmptyAnswers(),
+      isChecked: false,
+      checkedDateIso: ""
     };
 
     let latestCertData = null;
 
     async function saveState() {
       try {
-        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === function) {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === "function") {
           await window.notebookAppApi.setAppState(appState);
         }
       } catch (err) {}
@@ -1283,7 +1283,7 @@ body
 
     function safeGetStorage(key) {
       try {
-        return window.localStorage  window.localStorage.getItem(key)  null;
+        return window.localStorage ? window.localStorage.getItem(key) : null;
       } catch (e) {
         return null;
       }
@@ -1296,19 +1296,19 @@ body
     }
 
     function isAllowedTeacherEmail(email) {
-      const normalized = String(email  ).trim().toLowerCase();
-      return ALLOWED_TEACHER_EMAILS.some((item) = item.toLowerCase() === normalized);
+      const normalized = String(email || "").trim().toLowerCase();
+      return ALLOWED_TEACHER_EMAILS.some((item) => item.toLowerCase() === normalized);
     }
 
     function syncTeacherSelectors(email, sourceSelectId) {
-      const normalized = String(email  ).trim().toLowerCase();
-      const matched = ALLOWED_TEACHER_EMAILS.find((item) = item.toLowerCase() === normalized)  ;
+      const normalized = String(email || "").trim().toLowerCase();
+      const matched = ALLOWED_TEACHER_EMAILS.find((item) => item.toLowerCase() === normalized) || "";
 
-      const regSelect = document.getElementById(input-teacher-email);
-      const certSelect = document.getElementById(cert-teacher-email);
+      const regSelect = document.getElementById("input-teacher-email");
+      const certSelect = document.getElementById("cert-teacher-email");
 
-      if (regSelect && sourceSelectId !== input-teacher-email) regSelect.value = matched;
-      if (certSelect && sourceSelectId !== cert-teacher-email) certSelect.value = matched;
+      if (regSelect && sourceSelectId !== "input-teacher-email") regSelect.value = matched;
+      if (certSelect && sourceSelectId !== "cert-teacher-email") certSelect.value = matched;
 
       appState.teacherEmail = matched;
       if (latestCertData) latestCertData.teacherEmail = matched;
@@ -1317,12 +1317,12 @@ body
     }
 
     function initTeacherEmailFromUrlOrStorage() {
-      let urlEmail = ;
+      let urlEmail = "";
       try {
-        const params = new URLSearchParams(window.location.search  );
-        urlEmail = (params.get(teacher)  params.get(email)  ).trim();
+        const params = new URLSearchParams(window.location.search || "");
+        urlEmail = (params.get("teacher") || params.get("email") || "").trim();
       } catch (e) {
-        urlEmail = ;
+        urlEmail = "";
       }
 
       if (urlEmail && isAllowedTeacherEmail(urlEmail)) {
@@ -1340,155 +1340,155 @@ body
     }
 
     function sanitizeClassToken(str) {
-      return String(str  )
+      return String(str || "")
         .trim()
-        .replace([]g, )
-        .replace((d)s-s([A-Za-zА-Яа-яІіЇїЄєҐґ])g, $1$2)
-        .replace((d)s+([A-Za-zА-Яа-яІіЇїЄєҐґ])g, $1$2)
-        .replace(s-sg, -)
-        .replace(s+g, -)
-        .replace(-+g, -)
-        .replace(^-+-+$g, );
+        .replace(/[\\/:*?"<>|]/g, "")
+        .replace(/(\d)\s*-\s*([A-Za-zА-Яа-яІіЇїЄєҐґ])/g, "$1$2")
+        .replace(/(\d)\s+([A-Za-zА-Яа-яІіЇїЄєҐґ])/g, "$1$2")
+        .replace(/\s*-\s*/g, "-")
+        .replace(/\s+/g, "-")
+        .replace(/-+/g, "-")
+        .replace(/^-+|-+$/g, "");
     }
 
     function sanitizeNameToken(str) {
-      return String(str  )
+      return String(str || "")
         .trim()
-        .replace([]g, )
-        .replace(s-sg, -)
-        .replace(s+g, -)
-        .replace(-+g, -)
-        .replace(^-+-+$g, );
+        .replace(/[\\/:*?"<>|]/g, "")
+        .replace(/\s*-\s*/g, "-")
+        .replace(/\s+/g, "-")
+        .replace(/-+/g, "-")
+        .replace(/^-+|-+$/g, "");
     }
 
     function buildStandardArtifactsMeta(statsOrPercent) {
-      const workToken = sanitizeNameToken(WORK_CODE)  ДО-01;
-      const rawGroup = (appState.studentClass  ).trim();
-      const groupToken = rawGroup  (sanitizeClassToken(rawGroup)  Без-класу)  Без-класу;
-      const studentToken = sanitizeNameToken(appState.fullName)  Учень;
+      const workToken = sanitizeNameToken(WORK_CODE) || "ДО-01";
+      const rawGroup = (appState.studentClass || "").trim();
+      const groupToken = rawGroup ? (sanitizeClassToken(rawGroup) || "Без-класу") : "Без-класу";
+      const studentToken = sanitizeNameToken(appState.fullName) || "Учень";
 
-      let pct = ;
-      let pts = ;
-      if (statsOrPercent && typeof statsOrPercent === object) {
+      let pct = "";
+      let pts = "";
+      if (statsOrPercent && typeof statsOrPercent === "object") {
         if (Number.isFinite(statsOrPercent.percent)) pct = `${Math.round(statsOrPercent.percent)}%`;
         if (Number.isFinite(statsOrPercent.taskScore)) pts = `${statsOrPercent.taskScore.toFixed(1)}б`;
       } else if (Number.isFinite(statsOrPercent)) {
         pct = `${Math.round(statsOrPercent)}%`;
       }
 
-      const baseFilename = [workToken, groupToken, studentToken, pct].filter(Boolean).join(-);
-      const emailSubject = [workToken, groupToken, studentToken, pct, pts].filter(Boolean).join(-);
+      const baseFilename = [workToken, groupToken, studentToken, pct].filter(Boolean).join("-");
+      const emailSubject = [workToken, groupToken, studentToken, pct, pts].filter(Boolean).join("-");
 
       return {
-        workCode workToken,
-        groupDisplay rawGroup  Без класу,
+        workCode: workToken,
+        groupDisplay: rawGroup || "Без класу",
         emailSubject,
         baseFilename,
-        pngFilename `${baseFilename}.png`,
-        txtFilename `${baseFilename}.txt`
+        pngFilename: `${baseFilename}.png`,
+        txtFilename: `${baseFilename}.txt`
       };
     }
 
     function getOptionLabel(crit, value) {
-      if (!value) return не обрано;
-      for (let i = 0; i  crit.options.length; i++) {
+      if (!value) return "не обрано";
+      for (let i = 0; i < crit.options.length; i++) {
         if (crit.options[i].value === value) return crit.options[i].label;
       }
       return value;
     }
 
     function renderDocuments() {
-      const container = document.getElementById(documents-container);
+      const container = document.getElementById("documents-container");
       if (!container) return;
 
-      let html = ;
-      for (let i = 0; i  DOCUMENTS.length; i++) {
+      let html = "";
+      for (let i = 0; i < DOCUMENTS.length; i++) {
         const doc = DOCUMENTS[i];
-        const docAnswers = appState.answers[doc.id]  {};
-        let docScoreBadge = ;
+        const docAnswers = appState.answers[doc.id] || {};
+        let docScoreBadge = "";
 
         if (appState.isChecked) {
           let docCorrectCount = 0;
-          for (let c = 0; c  CRITERIA_META.length; c++) {
+          for (let c = 0; c < CRITERIA_META.length; c++) {
             const crit = CRITERIA_META[c];
             if (docAnswers[crit.key] === doc.answers[crit.key]) docCorrectCount += 1;
           }
           const badgeClass = docCorrectCount === CRITERIA_META.length
-             tag-square tag-square--positive
-             tag-square tag-square--error;
-          docScoreBadge = `span class=${badgeClass}${docCorrectCount} із ${CRITERIA_META.length} правильноspan`;
+            ? "tag-square tag-square--positive"
+            : "tag-square tag-square--error";
+          docScoreBadge = `<span class="${badgeClass}">${docCorrectCount} із ${CRITERIA_META.length} правильно</span>`;
         } else {
-          docScoreBadge = `span class=tag-square tag-square--neutralОчікує аналізуspan`;
+          docScoreBadge = `<span class="tag-square tag-square--neutral">Очікує аналізу</span>`;
         }
 
-        let criteriaHtml = ;
-        for (let c = 0; c  CRITERIA_META.length; c++) {
+        let criteriaHtml = "";
+        for (let c = 0; c < CRITERIA_META.length; c++) {
           const crit = CRITERIA_META[c];
           const selectId = `select-${doc.id}-${crit.key}`;
-          const currentVal = docAnswers[crit.key]  ;
+          const currentVal = docAnswers[crit.key] || "";
           const correctVal = doc.answers[crit.key];
 
-          let selectClass = select-input;
-          let feedbackHtml = ;
+          let selectClass = "select-input";
+          let feedbackHtml = "";
 
           if (appState.isChecked) {
             const expl = doc.explanations[crit.key];
             if (currentVal === correctVal) {
-              selectClass +=  select-input--correct;
+              selectClass += " select-input--correct";
               feedbackHtml = `
-                div class=feedback-ok
-                  div class=feedback-ok-titlespanПравильно (+1 бал)spandiv
-                  p class=feedback-part${expl.correctWhy}p
-                div`;
+                <div class="feedback-ok">
+                  <div class="feedback-ok-title"><span>Правильно (+1 бал)</span></div>
+                  <p class="feedback-part">${expl.correctWhy}</p>
+                </div>`;
             } else {
-              selectClass +=  select-input--incorrect;
+              selectClass += " select-input--incorrect";
               const chosenLabel = getOptionLabel(crit, currentVal);
               const correctLabel = getOptionLabel(crit, correctVal);
-              const wrongReason = expl.wrongReasons[currentVal]  Обрана відповідь не відповідає ознакам зразка.;
+              const wrongReason = expl.wrongReasons[currentVal] || "Обрана відповідь не відповідає ознакам зразка.";
               feedbackHtml = `
-                div class=feedback-err
-                  div class=feedback-err-titlespanПомилка (0 балів)spandiv
-                  p class=feedback-partstrong1. Чому обрана відповідь («${chosenLabel}») неправильнаstrong ${wrongReason}p
-                  p class=feedback-partstrong2. Правильна відповідьstrong ${correctLabel}.p
-                  p class=feedback-partstrong3. Чому саме вона правильнаstrong ${expl.correctWhy}p
-                div`;
+                <div class="feedback-err">
+                  <div class="feedback-err-title"><span>Помилка (0 балів)</span></div>
+                  <p class="feedback-part"><strong>1. Чому обрана відповідь («${chosenLabel}») неправильна:</strong> ${wrongReason}</p>
+                  <p class="feedback-part"><strong>2. Правильна відповідь:</strong> ${correctLabel}.</p>
+                  <p class="feedback-part"><strong>3. Чому саме вона правильна:</strong> ${expl.correctWhy}</p>
+                </div>`;
             }
           }
 
-          let optionsHtml = `option value=— Оберіть відповідь —option`;
-          for (let o = 0; o  crit.options.length; o++) {
+          let optionsHtml = `<option value="">— Оберіть відповідь —</option>`;
+          for (let o = 0; o < crit.options.length; o++) {
             const opt = crit.options[o];
-            const selectedAttr = currentVal === opt.value   selected  ;
-            optionsHtml += `option value=${opt.value}${selectedAttr}${opt.label}option`;
+            const selectedAttr = currentVal === opt.value ? " selected" : "";
+            optionsHtml += `<option value="${opt.value}"${selectedAttr}>${opt.label}</option>`;
           }
 
-          const wideClass = crit.wide   criterion-card--wide  ;
-          const disabledAttr = appState.isChecked   disabled  ;
+          const wideClass = crit.wide ? " criterion-card--wide" : "";
+          const disabledAttr = appState.isChecked ? " disabled" : "";
 
           criteriaHtml += `
-            div class=criterion-card${wideClass} id=card-${doc.id}-${crit.key}
-              label class=field-label for=${selectId}${crit.label}label
-              select class=${selectClass} id=${selectId} onchange=handleSelectChange('${doc.id}', '${crit.key}', this.value)${disabledAttr}${optionsHtml}select
+            <div class="criterion-card${wideClass}" id="card-${doc.id}-${crit.key}">
+              <label class="field-label" for="${selectId}">${crit.label}</label>
+              <select class="${selectClass}" id="${selectId}" onchange="handleSelectChange('${doc.id}', '${crit.key}', this.value)"${disabledAttr}>${optionsHtml}</select>
               ${feedbackHtml}
-            div`;
+            </div>`;
         }
 
         html += `
-          article class=doc-block id=doc-block-${doc.id}
-            div class=doc-header
-              div class=doc-title-group
-                span class=doc-kicker${doc.indexLabel}span
-                h3${doc.title}h3
-              div
+          <article class="doc-block" id="doc-block-${doc.id}">
+            <div class="doc-header">
+              <div class="doc-title-group">
+                <span class="doc-kicker">${doc.indexLabel}</span>
+                <h3>${doc.title}</h3>
+              </div>
               ${docScoreBadge}
-            div
-            div class=doc-sample-box
-              p class=doc-sample-title${doc.sampleName}p
-              p class=doc-sample-desc${doc.sampleDesc}p
-              p class=doc-sample-contextstrong${doc.sampleContext}strongp
-            div
-            div class=criteria-grid${criteriaHtml}div
-          article`;
+            </div>
+            <div class="doc-sample-box">
+              <p class="doc-sample-title">${doc.sampleName}</p>
+              <p class="doc-sample-desc">${doc.sampleDesc}</p>
+              <p class="doc-sample-context"><strong>${doc.sampleContext}</strong></p>
+            </div>
+            <div class="criteria-grid">${criteriaHtml}</div>
+          </article>`;
       }
 
       container.innerHTML = html;
@@ -1497,17 +1497,17 @@ body
 
     function updateProgress() {
       let filled = 0;
-      for (let i = 0; i  DOCUMENTS.length; i++) {
-        const ans = appState.answers[DOCUMENTS[i].id]  {};
-        for (let c = 0; c  CRITERIA_META.length; c++) {
+      for (let i = 0; i < DOCUMENTS.length; i++) {
+        const ans = appState.answers[DOCUMENTS[i].id] || {};
+        for (let c = 0; c < CRITERIA_META.length; c++) {
           if (ans[CRITERIA_META[c].key]) filled += 1;
         }
       }
-      const pct = Math.round((filled  TOTAL_CRITERIA)  100);
-      const progressText = document.getElementById(progress-text);
-      const progressFill = document.getElementById(progress-fill);
+      const pct = Math.round((filled / TOTAL_CRITERIA) * 100);
+      const progressText = document.getElementById("progress-text");
+      const progressFill = document.getElementById("progress-fill");
       if (progressText) {
-        progressText.innerHTML = `strongПрогрес заповненняstrong обрано ${filled} із ${TOTAL_CRITERIA} критеріїв (${pct}%)`;
+        progressText.innerHTML = `<strong>Прогрес заповнення:</strong> обрано ${filled} із ${TOTAL_CRITERIA} критеріїв (${pct}%)`;
       }
       if (progressFill) progressFill.style.width = `${pct}%`;
     }
@@ -1517,48 +1517,48 @@ body
       if (!appState.answers[docId]) appState.answers[docId] = {};
       appState.answers[docId][critKey] = value;
       const card = document.getElementById(`card-${docId}-${critKey}`);
-      if (card) card.classList.remove(field-group--error);
-      const banner = document.getElementById(validation-banner);
-      if (banner) banner.classList.add(hidden);
+      if (card) card.classList.remove("field-group--error");
+      const banner = document.getElementById("validation-banner");
+      if (banner) banner.classList.add("hidden");
       updateProgress();
       saveState();
     }
 
     function validateAnswersBeforeFinish() {
-      const banner = document.getElementById(validation-banner);
+      const banner = document.getElementById("validation-banner");
       if (banner) {
-        banner.classList.add(hidden);
-        banner.innerHTML = ;
+        banner.classList.add("hidden");
+        banner.innerHTML = "";
       }
 
       let firstInvalidEl = null;
       let missingSelectCount = 0;
 
-      for (let i = 0; i  DOCUMENTS.length; i++) {
+      for (let i = 0; i < DOCUMENTS.length; i++) {
         const doc = DOCUMENTS[i];
-        const ans = appState.answers[doc.id]  {};
-        for (let c = 0; c  CRITERIA_META.length; c++) {
+        const ans = appState.answers[doc.id] || {};
+        for (let c = 0; c < CRITERIA_META.length; c++) {
           const crit = CRITERIA_META[c];
           const card = document.getElementById(`card-${doc.id}-${crit.key}`);
           const sel = document.getElementById(`select-${doc.id}-${crit.key}`);
           if (!ans[crit.key]) {
             missingSelectCount += 1;
-            if (card) card.classList.add(field-group--error);
+            if (card) card.classList.add("field-group--error");
             if (!firstInvalidEl && sel) firstInvalidEl = sel;
           } else if (card) {
-            card.classList.remove(field-group--error);
+            card.classList.remove("field-group--error");
           }
         }
       }
 
-      if (missingSelectCount  0) {
+      if (missingSelectCount > 0) {
         if (banner) {
-          banner.innerHTML = `strongПеревірку не виконано.strong Заповніть усі критерії перед завершенням (не обрано ${missingSelectCount} із ${TOTAL_CRITERIA}).`;
-          banner.classList.remove(hidden);
+          banner.innerHTML = `<strong>Перевірку не виконано.</strong> Заповніть усі критерії перед завершенням (не обрано: ${missingSelectCount} із ${TOTAL_CRITERIA}).`;
+          banner.classList.remove("hidden");
         }
         if (firstInvalidEl) {
           firstInvalidEl.focus();
-          firstInvalidEl.scrollIntoView({ behavior smooth, block center });
+          firstInvalidEl.scrollIntoView({ behavior: "smooth", block: "center" });
         }
         return false;
       }
@@ -1571,83 +1571,83 @@ body
     }
 
     function openRegistrationModal() {
-      const modal = document.getElementById(registration-modal);
+      const modal = document.getElementById("registration-modal");
       if (!modal) return;
       const stats = computeResults();
-      const badge = document.getElementById(modal-score-badge);
-      if (badge) badge.textContent = `Результат ${stats.totalCorrect}${stats.totalCriteria} (${stats.percent}%) · ${stats.taskScore.toFixed(1)}6,0 б.`;
+      const badge = document.getElementById("modal-score-badge");
+      if (badge) badge.textContent = `Результат: ${stats.totalCorrect}/${stats.totalCriteria} (${stats.percent}%) · ${stats.taskScore.toFixed(1)}/6,0 б.`;
 
-      const groupInput = document.getElementById(input-student-group);
-      const nameInput = document.getElementById(input-student-name);
-      if (groupInput) groupInput.value = appState.studentClass  ;
-      if (nameInput) nameInput.value = appState.fullName  ;
+      const groupInput = document.getElementById("input-student-group");
+      const nameInput = document.getElementById("input-student-name");
+      if (groupInput) groupInput.value = appState.studentClass || "";
+      if (nameInput) nameInput.value = appState.fullName || "";
 
       initTeacherEmailFromUrlOrStorage();
       clearModalFieldErrors();
-      modal.classList.remove(hidden);
+      modal.classList.remove("hidden");
       if (groupInput) groupInput.focus();
       refreshIcons();
     }
 
     function closeRegistrationModal() {
-      const modal = document.getElementById(registration-modal);
-      if (modal) modal.classList.add(hidden);
+      const modal = document.getElementById("registration-modal");
+      if (modal) modal.classList.add("hidden");
     }
 
     function clearModalFieldErrors() {
-      const ids = [student-group, student-name, teacher-email];
-      for (let i = 0; i  ids.length; i++) {
+      const ids = ["student-group", "student-name", "teacher-email"];
+      for (let i = 0; i < ids.length; i++) {
         const grp = document.getElementById(`group-${ids[i]}`);
         const err = document.getElementById(`error-${ids[i]}`);
-        if (grp) grp.classList.remove(field-group--error);
+        if (grp) grp.classList.remove("field-group--error");
         if (err) {
-          err.textContent = ;
-          err.classList.add(hidden);
+          err.textContent = "";
+          err.classList.add("hidden");
         }
       }
     }
 
     function confirmRegistrationAndShowCertificate() {
       clearModalFieldErrors();
-      const groupInput = document.getElementById(input-student-group);
-      const nameInput = document.getElementById(input-student-name);
-      const emailSelect = document.getElementById(input-teacher-email);
+      const groupInput = document.getElementById("input-student-group");
+      const nameInput = document.getElementById("input-student-name");
+      const emailSelect = document.getElementById("input-teacher-email");
 
-      const rawGroup = groupInput  groupInput.value.trim()  ;
-      const rawName = nameInput  nameInput.value.trim()  ;
-      const teacherEmail = emailSelect  emailSelect.value.trim()  ;
+      const rawGroup = groupInput ? groupInput.value.trim() : "";
+      const rawName = nameInput ? nameInput.value.trim() : "";
+      const teacherEmail = emailSelect ? emailSelect.value.trim() : "";
 
       let firstInvalid = null;
 
-      if (rawGroup.length  2) {
-        const grp = document.getElementById(group-student-group);
-        const err = document.getElementById(error-student-group);
-        if (grp) grp.classList.add(field-group--error);
+      if (rawGroup.length < 2) {
+        const grp = document.getElementById("group-student-group");
+        const err = document.getElementById("error-student-group");
+        if (grp) grp.classList.add("field-group--error");
         if (err) {
-          err.textContent = Вкажіть клас або навчальну групу (наприклад 10-В або 10В).;
-          err.classList.remove(hidden);
+          err.textContent = "Вкажіть клас або навчальну групу (наприклад: 10-В або 10В).";
+          err.classList.remove("hidden");
         }
         if (!firstInvalid && groupInput) firstInvalid = groupInput;
       }
 
-      if (rawName.length  3) {
-        const grp = document.getElementById(group-student-name);
-        const err = document.getElementById(error-student-name);
-        if (grp) grp.classList.add(field-group--error);
+      if (rawName.length < 3) {
+        const grp = document.getElementById("group-student-name");
+        const err = document.getElementById("error-student-name");
+        if (grp) grp.classList.add("field-group--error");
         if (err) {
-          err.textContent = Введіть прізвище та ім’я учня (щонайменше 3 символи).;
-          err.classList.remove(hidden);
+          err.textContent = "Введіть прізвище та ім’я учня (щонайменше 3 символи).";
+          err.classList.remove("hidden");
         }
         if (!firstInvalid && nameInput) firstInvalid = nameInput;
       }
 
       if (teacherEmail && !isAllowedTeacherEmail(teacherEmail)) {
-        const grp = document.getElementById(group-teacher-email);
-        const err = document.getElementById(error-teacher-email);
-        if (grp) grp.classList.add(field-group--error);
+        const grp = document.getElementById("group-teacher-email");
+        const err = document.getElementById("error-teacher-email");
+        if (grp) grp.classList.add("field-group--error");
         if (err) {
-          err.textContent = Обраний адресат відсутній у списку вчителів.;
-          err.classList.remove(hidden);
+          err.textContent = "Обраний адресат відсутній у списку вчителів.";
+          err.classList.remove("hidden");
         }
         if (!firstInvalid && emailSelect) firstInvalid = emailSelect;
       }
@@ -1662,29 +1662,29 @@ body
       appState.isChecked = true;
       appState.checkedDateIso = new Date().toISOString();
 
-      syncTeacherSelectors(teacherEmail, input-teacher-email);
+      syncTeacherSelectors(teacherEmail, "input-teacher-email");
       closeRegistrationModal();
       renderDocuments();
       renderResults();
       saveState();
 
-      const resultsSection = document.getElementById(results-section);
-      if (resultsSection) resultsSection.scrollIntoView({ behavior smooth, block start });
+      const resultsSection = document.getElementById("results-section");
+      if (resultsSection) resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
     function computeResults() {
       let totalCorrect = 0;
       const docResults = [];
 
-      for (let i = 0; i  DOCUMENTS.length; i++) {
+      for (let i = 0; i < DOCUMENTS.length; i++) {
         const doc = DOCUMENTS[i];
-        const ans = appState.answers[doc.id]  {};
+        const ans = appState.answers[doc.id] || {};
         let docCorrect = 0;
         const criteriaDetails = [];
 
-        for (let c = 0; c  CRITERIA_META.length; c++) {
+        for (let c = 0; c < CRITERIA_META.length; c++) {
           const crit = CRITERIA_META[c];
-          const chosenVal = ans[crit.key]  ;
+          const chosenVal = ans[crit.key] || "";
           const correctVal = doc.answers[crit.key];
           const isOk = chosenVal === correctVal;
           if (isOk) {
@@ -1692,297 +1692,297 @@ body
             docCorrect += 1;
           }
           criteriaDetails.push({
-            label crit.label,
-            chosenLabel getOptionLabel(crit, chosenVal),
-            correctLabel getOptionLabel(crit, correctVal),
+            label: crit.label,
+            chosenLabel: getOptionLabel(crit, chosenVal),
+            correctLabel: getOptionLabel(crit, correctVal),
             isOk
           });
         }
 
-        const blockPoints = Number(((docCorrect  CRITERIA_META.length)  1.5).toFixed(2));
+        const blockPoints = Number(((docCorrect / CRITERIA_META.length) * 1.5).toFixed(2));
         docResults.push({
-          id doc.id,
-          title doc.title,
-          sampleName doc.sampleName,
-          correctCount docCorrect,
-          totalCount CRITERIA_META.length,
+          id: doc.id,
+          title: doc.title,
+          sampleName: doc.sampleName,
+          correctCount: docCorrect,
+          totalCount: CRITERIA_META.length,
           blockPoints,
           criteriaDetails
         });
       }
 
-      const percent = Math.round((totalCorrect  TOTAL_CRITERIA)  100);
-      const taskScore = Number(((totalCorrect  TOTAL_CRITERIA)  MAX_TASK_POINTS).toFixed(1));
-      const twelveScale = Math.round((totalCorrect  TOTAL_CRITERIA)  12);
+      const percent = Math.round((totalCorrect / TOTAL_CRITERIA) * 100);
+      const taskScore = Number(((totalCorrect / TOTAL_CRITERIA) * MAX_TASK_POINTS).toFixed(1));
+      const twelveScale = Math.round((totalCorrect / TOTAL_CRITERIA) * 12);
 
-      return { totalCorrect, totalCriteria TOTAL_CRITERIA, percent, taskScore, twelveScale, docResults };
+      return { totalCorrect, totalCriteria: TOTAL_CRITERIA, percent, taskScore, twelveScale, docResults };
     }
 
     function formatUkrainianDate(isoStr) {
-      const d = isoStr  new Date(isoStr)  new Date();
+      const d = isoStr ? new Date(isoStr) : new Date();
       try {
-        return d.toLocaleDateString(uk-UA, { day numeric, month long, year numeric });
+        return d.toLocaleDateString("uk-UA", { day: "numeric", month: "long", year: "numeric" });
       } catch (e) {
         return d.toISOString().slice(0, 10);
       }
     }
 
     function buildCertificateCode(name, cls, isoStr) {
-      const seed = `${name}${cls}${isoStr}`;
+      const seed = `${name}|${cls}|${isoStr}`;
       let hash = 0;
-      for (let i = 0; i  seed.length; i++) {
-        hash = ((hash  5) - hash) + seed.charCodeAt(i);
-        hash = 0;
+      for (let i = 0; i < seed.length; i++) {
+        hash = ((hash << 5) - hash) + seed.charCodeAt(i);
+        hash |= 0;
       }
-      const hex = Math.abs(hash).toString(16).toUpperCase().padStart(6, 0);
-      return `${sanitizeNameToken(WORK_CODE).replace(-g, )}-${hex}`;
+      const hex = Math.abs(hash).toString(16).toUpperCase().padStart(6, "0");
+      return `${sanitizeNameToken(WORK_CODE).replace(/-/g, "")}-${hex}`;
     }
 
     function renderResults() {
-      const resultsSection = document.getElementById(results-section);
-      const summaryFigures = document.getElementById(summary-figures);
-      const certMetaGrid = document.getElementById(cert-meta-grid);
-      const certBreakdown = document.getElementById(cert-breakdown-container);
-      const certStatusBadge = document.getElementById(cert-status-badge);
-      const certIdCode = document.getElementById(cert-id-code);
-      const checkBtn = document.getElementById(btn-check);
+      const resultsSection = document.getElementById("results-section");
+      const summaryFigures = document.getElementById("summary-figures");
+      const certMetaGrid = document.getElementById("cert-meta-grid");
+      const certBreakdown = document.getElementById("cert-breakdown-container");
+      const certStatusBadge = document.getElementById("cert-status-badge");
+      const certIdCode = document.getElementById("cert-id-code");
+      const checkBtn = document.getElementById("btn-check");
 
       if (!appState.isChecked) {
-        if (resultsSection) resultsSection.classList.add(hidden);
+        if (resultsSection) resultsSection.classList.add("hidden");
         if (checkBtn) checkBtn.disabled = false;
         latestCertData = null;
         return;
       }
 
       if (checkBtn) checkBtn.disabled = true;
-      if (resultsSection) resultsSection.classList.remove(hidden);
+      if (resultsSection) resultsSection.classList.remove("hidden");
 
       const stats = computeResults();
       const meta = buildStandardArtifactsMeta(stats);
       const dateDisplay = formatUkrainianDate(appState.checkedDateIso);
       const certCode = buildCertificateCode(appState.fullName, appState.studentClass, appState.checkedDateIso);
-      const passed = stats.percent = 50;
+      const passed = stats.percent >= 50;
 
       latestCertData = {
-        workCode WORK_CODE,
-        studentName appState.fullName.trim(),
-        group meta.groupDisplay,
-        teacherEmail appState.teacherEmail  ,
-        displayDate dateDisplay,
-        verifyCode certCode,
-        emailSubject meta.emailSubject,
-        filename meta.pngFilename,
+        workCode: WORK_CODE,
+        studentName: appState.fullName.trim(),
+        group: meta.groupDisplay,
+        teacherEmail: appState.teacherEmail || "",
+        displayDate: dateDisplay,
+        verifyCode: certCode,
+        emailSubject: meta.emailSubject,
+        filename: meta.pngFilename,
         stats
       };
 
-      const visibleCanvas = document.getElementById(certificate-canvas);
+      const visibleCanvas = document.getElementById("certificate-canvas");
       if (visibleCanvas) buildCertificateCanvas(stats, visibleCanvas);
 
       if (summaryFigures) {
         summaryFigures.innerHTML = `
-          div class=figure-tile
-            span class=figure-labelТочність класифікаціїspan
-            span class=figure-value${stats.percent}%span
-            span class=figure-note${stats.totalCorrect} із ${stats.totalCriteria} критеріїв правильноspan
-          div
-          div class=figure-tile
-            span class=figure-labelБал за завдання (КТП)span
-            span class=figure-value${stats.taskScore.toFixed(1)}  6,0span
-            span class=figure-noteДо 1,5 бала за кожен із 4 документівspan
-          div
-          div class=figure-tile
-            span class=figure-labelРівень у 12-бальній шкаліspan
-            span class=figure-value${stats.twelveScale}  12span
-            span class=figure-note${passed  Завдання виконано успішно  Рекомендується повторне проходження}span
-          div`;
+          <div class="figure-tile">
+            <span class="figure-label">Точність класифікації</span>
+            <span class="figure-value">${stats.percent}%</span>
+            <span class="figure-note">${stats.totalCorrect} із ${stats.totalCriteria} критеріїв правильно</span>
+          </div>
+          <div class="figure-tile">
+            <span class="figure-label">Бал за завдання (КТП)</span>
+            <span class="figure-value">${stats.taskScore.toFixed(1)} / 6,0</span>
+            <span class="figure-note">До 1,5 бала за кожен із 4 документів</span>
+          </div>
+          <div class="figure-tile">
+            <span class="figure-label">Рівень у 12-бальній шкалі</span>
+            <span class="figure-value">${stats.twelveScale} / 12</span>
+            <span class="figure-note">${passed ? "Завдання виконано успішно" : "Рекомендується повторне проходження"}</span>
+          </div>`;
       }
 
       if (certStatusBadge) {
-        certStatusBadge.className = passed  tag-square tag-square--positive  tag-square tag-square--error;
-        certStatusBadge.textContent = passed  `Виконано (${stats.percent}%)`  `Потребує доопрацювання (${stats.percent}%)`;
+        certStatusBadge.className = passed ? "tag-square tag-square--positive" : "tag-square tag-square--error";
+        certStatusBadge.textContent = passed ? `Виконано (${stats.percent}%)` : `Потребує доопрацювання (${stats.percent}%)`;
       }
 
       if (certMetaGrid) {
         certMetaGrid.innerHTML = `
-          div class=cert-kvspan class=cert-kv-labelУчень  ученицяspanspan class=cert-kv-val${escapeHtml(appState.fullName.trim())}spandiv
-          div class=cert-kvspan class=cert-kv-labelКлас  групаspanspan class=cert-kv-val${escapeHtml(meta.groupDisplay)}spandiv
-          div class=cert-kvspan class=cert-kv-labelДата проходженняspanspan class=cert-kv-val${dateDisplay}spandiv
-          div class=cert-kvspan class=cert-kv-labelФайл сертифікатаspanspan class=cert-kv-val style=font-family monospace; font-size 0.9rem;${escapeHtml(meta.pngFilename)}spandiv`;
+          <div class="cert-kv"><span class="cert-kv-label">Учень / учениця</span><span class="cert-kv-val">${escapeHtml(appState.fullName.trim())}</span></div>
+          <div class="cert-kv"><span class="cert-kv-label">Клас / група</span><span class="cert-kv-val">${escapeHtml(meta.groupDisplay)}</span></div>
+          <div class="cert-kv"><span class="cert-kv-label">Дата проходження</span><span class="cert-kv-val">${dateDisplay}</span></div>
+          <div class="cert-kv"><span class="cert-kv-label">Файл сертифіката</span><span class="cert-kv-val" style="font-family: monospace; font-size: 0.9rem;">${escapeHtml(meta.pngFilename)}</span></div>`;
       }
 
       if (certBreakdown) {
-        let blocksHtml = `h3 style=margin-bottom var(--space-sm);Детальна розшифровка результатів по документах та критеріяхh3`;
-        blocksHtml += `table class=cert-breakdown-table style=margin-bottom var(--space-lg);theadtrthДокументthth class=numПравильноthth class=numБал (з 1,5)ththПомилкові критеріїthtrtheadtbody`;
-        for (let i = 0; i  stats.docResults.length; i++) {
+        let blocksHtml = `<h3 style="margin-bottom: var(--space-sm);">Детальна розшифровка результатів по документах та критеріях</h3>`;
+        blocksHtml += `<table class="cert-breakdown-table" style="margin-bottom: var(--space-lg);"><thead><tr><th>Документ</th><th class="num">Правильно</th><th class="num">Бал (з 1,5)</th><th>Помилкові критерії</th></tr></thead><tbody>`;
+        for (let i = 0; i < stats.docResults.length; i++) {
           const dr = stats.docResults[i];
-          const wrongNames = dr.criteriaDetails.filter((d) = !d.isOk).map((d) = d.label);
+          const wrongNames = dr.criteriaDetails.filter((d) => !d.isOk).map((d) => d.label);
           const wrongSummary = wrongNames.length === 0
-             `span style=color var(--on-positive-container); font-weight 700;Без помилокspan`
-             wrongNames.join(, );
-          blocksHtml += `trtdstrong${dr.title}strongtdtd class=num${dr.correctCount}  ${dr.totalCount}tdtd class=num${dr.blockPoints.toFixed(2).replace(., ,)}tdtd${wrongSummary}tdtr`;
+            ? `<span style="color: var(--on-positive-container); font-weight: 700;">Без помилок</span>`
+            : wrongNames.join(", ");
+          blocksHtml += `<tr><td><strong>${dr.title}</strong></td><td class="num">${dr.correctCount} / ${dr.totalCount}</td><td class="num">${dr.blockPoints.toFixed(2).replace(".", ",")}</td><td>${wrongSummary}</td></tr>`;
         }
-        blocksHtml += `tbodytable`;
+        blocksHtml += `</tbody></table>`;
 
-        for (let i = 0; i  stats.docResults.length; i++) {
+        for (let i = 0; i < stats.docResults.length; i++) {
           const dr = stats.docResults[i];
-          let rowsHtml = ;
-          for (let j = 0; j  dr.criteriaDetails.length; j++) {
+          let rowsHtml = "";
+          for (let j = 0; j < dr.criteriaDetails.length; j++) {
             const cd = dr.criteriaDetails[j];
             const statusText = cd.isOk
-               `span class=tag-square tag-square--positiveПравильноspan`
-               `span class=tag-square tag-square--errorПомилкаspan`;
+              ? `<span class="tag-square tag-square--positive">Правильно</span>`
+              : `<span class="tag-square tag-square--error">Помилка</span>`;
             const detailText = cd.isOk
-               cd.chosenLabel
-               `Обрано «${cd.chosenLabel}» → Правильно «${cd.correctLabel}»`;
-            rowsHtml += `trtdstrong${cd.label}strongtdtd${statusText}tdtd${detailText}tdtr`;
+              ? cd.chosenLabel
+              : `Обрано: «${cd.chosenLabel}» → Правильно: «${cd.correctLabel}»`;
+            rowsHtml += `<tr><td><strong>${cd.label}</strong></td><td>${statusText}</td><td>${detailText}</td></tr>`;
           }
           blocksHtml += `
-            div class=cert-doc-block style=margin-bottom var(--space-md);
-              div class=cert-doc-head
-                strong${i + 1}. ${dr.title} (${dr.sampleName})strong
-                spanБлок strong${dr.correctCount}${dr.totalCount}strong · strong${dr.blockPoints.toFixed(2).replace(., ,)}  1,50 балаstrongspan
-              div
-              table class=cert-breakdown-tabletheadtrth style=width34%Критерійthth style=width18%СтатусththВідповідь учня  еталонthtrtheadtbody${rowsHtml}tbodytable
-            div`;
+            <div class="cert-doc-block" style="margin-bottom: var(--space-md);">
+              <div class="cert-doc-head">
+                <strong>${i + 1}. ${dr.title} (${dr.sampleName})</strong>
+                <span>Блок: <strong>${dr.correctCount}/${dr.totalCount}</strong> · <strong>${dr.blockPoints.toFixed(2).replace(".", ",")} / 1,50 бала</strong></span>
+              </div>
+              <table class="cert-breakdown-table"><thead><tr><th style="width:34%">Критерій</th><th style="width:18%">Статус</th><th>Відповідь учня / еталон</th></tr></thead><tbody>${rowsHtml}</tbody></table>
+            </div>`;
         }
         certBreakdown.innerHTML = blocksHtml;
       }
 
-      if (certIdCode) certIdCode.textContent = `Код протоколу ${certCode}`;
+      if (certIdCode) certIdCode.textContent = `Код протоколу: ${certCode}`;
       refreshIcons();
     }
 
     function showSendStatus(text, state) {
-      const banner = document.getElementById(send-status-banner);
+      const banner = document.getElementById("send-status-banner");
       if (!banner) return;
-      banner.classList.remove(hidden, inset--info, inset--success, inset--error);
-      banner.classList.add(state === success  inset--success  state === error  inset--error  inset--info);
+      banner.classList.remove("hidden", "inset--info", "inset--success", "inset--error");
+      banner.classList.add(state === "success" ? "inset--success" : state === "error" ? "inset--error" : "inset--info");
       banner.textContent = text;
-      banner.scrollIntoView({ behavior smooth, block nearest });
+      banner.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
     function buildCertificateEmailBody(certData, stats) {
       const lines = [
-        `Код роботи ${certData.workCode  WORK_CODE}`,
-        `Учень  учениця ${certData.studentName}`,
-        `Клас  група ${certData.group}`,
-        `РЕЗУЛЬТАТ ${stats.totalCorrect}  ${stats.totalCriteria} (${stats.percent}%) · ${stats.taskScore.toFixed(1)}  6,0 балів · ${stats.twelveScale}  12`,
-        `Дата формування ${certData.displayDate}`,
-        `Код протоколу ${certData.verifyCode}`,
-        `Файл сертифіката ${certData.filename}`
+        `Код роботи: ${certData.workCode || WORK_CODE}`,
+        `Учень / учениця: ${certData.studentName}`,
+        `Клас / група: ${certData.group}`,
+        `РЕЗУЛЬТАТ: ${stats.totalCorrect} / ${stats.totalCriteria} (${stats.percent}%) · ${stats.taskScore.toFixed(1)} / 6,0 балів · ${stats.twelveScale} / 12`,
+        `Дата формування: ${certData.displayDate}`,
+        `Код протоколу: ${certData.verifyCode}`,
+        `Файл сертифіката: ${certData.filename}`
       ];
 
       if (stats.docResults && stats.docResults.length) {
-        lines.push(, Напрями  документи практичної роботи);
-        for (let i = 0; i  stats.docResults.length; i++) {
+        lines.push("", "Напрями / документи практичної роботи:");
+        for (let i = 0; i < stats.docResults.length; i++) {
           const dr = stats.docResults[i];
-          lines.push(`• ${dr.title} ${dr.correctCount}${dr.totalCount} (${dr.blockPoints.toFixed(2)}  1,50 б.)`);
+          lines.push(`• ${dr.title}: ${dr.correctCount}/${dr.totalCount} (${dr.blockPoints.toFixed(2)} / 1,50 б.)`);
         }
-        lines.push(, Деталізація критеріїв);
-        for (let i = 0; i  stats.docResults.length; i++) {
+        lines.push("", "Деталізація критеріїв:");
+        for (let i = 0; i < stats.docResults.length; i++) {
           const dr = stats.docResults[i];
-          for (let j = 0; j  dr.criteriaDetails.length; j++) {
+          for (let j = 0; j < dr.criteriaDetails.length; j++) {
             const cd = dr.criteriaDetails[j];
             lines.push(
               cd.isOk
-                 `• ${dr.title} — ${cd.label} правильно («${cd.chosenLabel}»)`
-                 `• ${dr.title} — ${cd.label} помилка (обрано «${cd.chosenLabel}», правильно «${cd.correctLabel}»)`
+                ? `• ${dr.title} — ${cd.label}: правильно («${cd.chosenLabel}»)`
+                : `• ${dr.title} — ${cd.label}: помилка (обрано «${cd.chosenLabel}», правильно «${cd.correctLabel}»)`
             );
           }
         }
       }
-      return lines.join(n);
+      return lines.join("\n");
     }
 
     function buildCertificateEmailHtml(certData, stats) {
-      const passed = stats.percent = 50;
-      const accentBg = passed  #e8f5ee  #fdf2f0;
-      const accentBorder = passed  #00703c  #d4351c;
-      const accentText = passed  #004d29  #7f1d0d;
+      const passed = stats.percent >= 50;
+      const accentBg = passed ? "#e8f5ee" : "#fdf2f0";
+      const accentBorder = passed ? "#00703c" : "#d4351c";
+      const accentText = passed ? "#004d29" : "#7f1d0d";
 
-      const docRows = (stats.docResults  []).map((dr) =
-        `tr
-          td style=padding8px 10px;border-bottom1px solid #d0d5dd;font-size15px;strong${escapeHtml(dr.title)}strongtd
-          td style=padding8px 10px;border-bottom1px solid #d0d5dd;font-size15px;text-alignright;${dr.correctCount}${dr.totalCount}td
-          td style=padding8px 10px;border-bottom1px solid #d0d5dd;font-size15px;text-alignright;strong${dr.blockPoints.toFixed(2).replace(., ,)}strong  1,50td
-        tr`
-      ).join();
+      const docRows = (stats.docResults || []).map((dr) =>
+        `<tr>
+          <td style="padding:8px 10px;border-bottom:1px solid #d0d5dd;font-size:15px;"><strong>${escapeHtml(dr.title)}</strong></td>
+          <td style="padding:8px 10px;border-bottom:1px solid #d0d5dd;font-size:15px;text-align:right;">${dr.correctCount}/${dr.totalCount}</td>
+          <td style="padding:8px 10px;border-bottom:1px solid #d0d5dd;font-size:15px;text-align:right;"><strong>${dr.blockPoints.toFixed(2).replace(".", ",")}</strong> / 1,50</td>
+        </tr>`
+      ).join("");
 
-      const detailItems = (stats.docResults  []).map((dr) = {
-        const items = dr.criteriaDetails.map((cd) = {
+      const detailItems = (stats.docResults || []).map((dr) => {
+        const items = dr.criteriaDetails.map((cd) => {
           if (cd.isOk) {
-            return `li style=margin4px 0;font-size15px;color#0b0c0c;strong${escapeHtml(cd.label)}strong span style=color#00703c;font-weight700;правильноspan («${escapeHtml(cd.chosenLabel)}»)li`;
+            return `<li style="margin:4px 0;font-size:15px;color:#0b0c0c;"><strong>${escapeHtml(cd.label)}:</strong> <span style="color:#00703c;font-weight:700;">правильно</span> («${escapeHtml(cd.chosenLabel)}»)</li>`;
           }
-          return `li style=margin4px 0;font-size15px;color#0b0c0c;strong${escapeHtml(cd.label)}strong span style=color#d4351c;font-weight700;помилкаspan — обрано «${escapeHtml(cd.chosenLabel)}», правильно «${escapeHtml(cd.correctLabel)}»li`;
-        }).join();
-        return `div style=margin-top14px;div style=font-size16px;font-weight700;color#162e51;margin-bottom4px;${escapeHtml(dr.title)}divul style=margin0;padding-left20px;${items}uldiv`;
-      }).join();
+          return `<li style="margin:4px 0;font-size:15px;color:#0b0c0c;"><strong>${escapeHtml(cd.label)}:</strong> <span style="color:#d4351c;font-weight:700;">помилка</span> — обрано «${escapeHtml(cd.chosenLabel)}», правильно «${escapeHtml(cd.correctLabel)}»</li>`;
+        }).join("");
+        return `<div style="margin-top:14px;"><div style="font-size:16px;font-weight:700;color:#162e51;margin-bottom:4px;">${escapeHtml(dr.title)}</div><ul style="margin:0;padding-left:20px;">${items}</ul></div>`;
+      }).join("");
 
       return `
-        div style=font-familyInter,Arial,sans-serif;font-size16px;line-height1.6;color#0b0c0c;max-width720px;
-          div style=border-top6px solid #162e51;padding-top14px;margin-bottom16px;
-            div style=font-size13px;font-weight700;text-transformuppercase;color#1a569e;letter-spacing0.04em;Практична робота ${escapeHtml(certData.workCode  WORK_CODE)}div
-            h2 style=margin4px 0 0;font-size22px;color#0b0c0c;Звіт про виконання практичної роботиh2
-          div
+        <div style="font-family:Inter,Arial,sans-serif;font-size:16px;line-height:1.6;color:#0b0c0c;max-width:720px;">
+          <div style="border-top:6px solid #162e51;padding-top:14px;margin-bottom:16px;">
+            <div style="font-size:13px;font-weight:700;text-transform:uppercase;color:#1a569e;letter-spacing:0.04em;">Практична робота ${escapeHtml(certData.workCode || WORK_CODE)}</div>
+            <h2 style="margin:4px 0 0;font-size:22px;color:#0b0c0c;">Звіт про виконання практичної роботи</h2>
+          </div>
 
-          div style=background${accentBg};border-left6px solid ${accentBorder};padding14px 18px;margin-bottom18px;
-            div style=font-size13px;font-weight700;text-transformuppercase;color${accentText};letter-spacing0.04em;Підсумковий результатdiv
-            div style=font-size22px;font-weight800;color${accentText};margin-top4px;
-              ${stats.percent}% · ${stats.taskScore.toFixed(1)}  6,0 балів (${stats.totalCorrect} із ${stats.totalCriteria} · ${stats.twelveScale}12)
-            div
-          div
+          <div style="background:${accentBg};border-left:6px solid ${accentBorder};padding:14px 18px;margin-bottom:18px;">
+            <div style="font-size:13px;font-weight:700;text-transform:uppercase;color:${accentText};letter-spacing:0.04em;">Підсумковий результат</div>
+            <div style="font-size:22px;font-weight:800;color:${accentText};margin-top:4px;">
+              ${stats.percent}% · ${stats.taskScore.toFixed(1)} / 6,0 балів (${stats.totalCorrect} із ${stats.totalCriteria} · ${stats.twelveScale}/12)
+            </div>
+          </div>
 
-          p style=margin6px 0;font-size16px;strongУчень  ученицяstrong ${escapeHtml(certData.studentName)}p
-          p style=margin6px 0;font-size16px;strongКлас  групаstrong ${escapeHtml(certData.group)}p
-          p style=margin6px 0;font-size16px;strongДата формуванняstrong ${escapeHtml(certData.displayDate)}p
-          p style=margin6px 0;font-size16px;strongКод протоколуstrong ${escapeHtml(certData.verifyCode)}p
-          p style=margin6px 0 18px;font-size16px;strongФайл сертифікатаstrong ${escapeHtml(certData.filename)}p
+          <p style="margin:6px 0;font-size:16px;"><strong>Учень / учениця:</strong> ${escapeHtml(certData.studentName)}</p>
+          <p style="margin:6px 0;font-size:16px;"><strong>Клас / група:</strong> ${escapeHtml(certData.group)}</p>
+          <p style="margin:6px 0;font-size:16px;"><strong>Дата формування:</strong> ${escapeHtml(certData.displayDate)}</p>
+          <p style="margin:6px 0;font-size:16px;"><strong>Код протоколу:</strong> ${escapeHtml(certData.verifyCode)}</p>
+          <p style="margin:6px 0 18px;font-size:16px;"><strong>Файл сертифіката:</strong> ${escapeHtml(certData.filename)}</p>
 
-          h3 style=font-size18px;color#162e51;margin18px 0 8px;Результати за документамиh3
-          table style=width100%;border-collapsecollapse;margin-bottom18px;
-            thead
-              tr style=background#f3f2f1;border-bottom2px solid #0b0c0c;
-                th style=padding8px 10px;text-alignleft;font-size15px;Документth
-                th style=padding8px 10px;text-alignright;font-size15px;Критеріїth
-                th style=padding8px 10px;text-alignright;font-size15px;Балth
-              tr
-            thead
-            tbody${docRows}tbody
-          table
+          <h3 style="font-size:18px;color:#162e51;margin:18px 0 8px;">Результати за документами</h3>
+          <table style="width:100%;border-collapse:collapse;margin-bottom:18px;">
+            <thead>
+              <tr style="background:#f3f2f1;border-bottom:2px solid #0b0c0c;">
+                <th style="padding:8px 10px;text-align:left;font-size:15px;">Документ</th>
+                <th style="padding:8px 10px;text-align:right;font-size:15px;">Критерії</th>
+                <th style="padding:8px 10px;text-align:right;font-size:15px;">Бал</th>
+              </tr>
+            </thead>
+            <tbody>${docRows}</tbody>
+          </table>
 
-          h3 style=font-size18px;color#162e51;margin18px 0 6px;Деталізація критеріївh3
+          <h3 style="font-size:18px;color:#162e51;margin:18px 0 6px;">Деталізація критеріїв</h3>
           ${detailItems}
-        div`;
+        </div>`;
     }
 
     function estimateBase64DecodedBytes(base64Str) {
-      const clean = String(base64Str  ).replace(^data[^;]+;base64,, ).trim();
+      const clean = String(base64Str || "").replace(/^data:[^;]+;base64,/, "").trim();
       if (!clean) return 0;
-      const padding = clean.endsWith(==)  2  (clean.endsWith(=)  1  0);
-      return Math.max(0, Math.floor((clean.length  3)  4) - padding);
+      const padding = clean.endsWith("==") ? 2 : (clean.endsWith("=") ? 1 : 0);
+      return Math.max(0, Math.floor((clean.length * 3) / 4) - padding);
     }
 
     async function sendCertificateToTeacher() {
-      if (!appState.isChecked  !latestCertData) {
-        showSendStatus(Спочатку завершіть перевірку та сформуйте сертифікат., error);
+      if (!appState.isChecked || !latestCertData) {
+        showSendStatus("Спочатку завершіть перевірку та сформуйте сертифікат.", "error");
         return;
       }
 
-      const certSelect = document.getElementById(cert-teacher-email);
-      const regSelect = document.getElementById(input-teacher-email);
-      const studentName = (appState.fullName  ).trim();
-      const studentGroup = (appState.studentClass  ).trim();
+      const certSelect = document.getElementById("cert-teacher-email");
+      const regSelect = document.getElementById("input-teacher-email");
+      const studentName = (appState.fullName || "").trim();
+      const studentGroup = (appState.studentClass || "").trim();
       const teacherEmail =
-        (certSelect  certSelect.value.trim()  ) 
-        (regSelect  regSelect.value.trim()  ) 
+        (certSelect ? certSelect.value.trim() : "") ||
+        (regSelect ? regSelect.value.trim() : "") ||
         latestCertData.teacherEmail;
 
-      if (!studentName  !studentGroup) {
-        showSendStatus(Помилка відсутні прізвищеім’я учня або класгрупа., error);
+      if (!studentName || !studentGroup) {
+        showSendStatus("Помилка: відсутні прізвище/ім’я учня або клас/група.", "error");
         return;
       }
-      if (!teacherEmail  !isAllowedTeacherEmail(teacherEmail)) {
-        showSendStatus(Помилка оберіть коректного адресата-вчителя зі списку., error);
+      if (!teacherEmail || !isAllowedTeacherEmail(teacherEmail)) {
+        showSendStatus("Помилка: оберіть коректного адресата-вчителя зі списку.", "error");
         if (certSelect) certSelect.focus();
         return;
       }
@@ -1990,67 +1990,67 @@ body
       syncTeacherSelectors(teacherEmail);
       const stats = computeResults();
       const meta = buildStandardArtifactsMeta(stats);
-      const canvas = buildCertificateCanvas(stats, document.getElementById(certificate-canvas));
+      const canvas = buildCertificateCanvas(stats, document.getElementById("certificate-canvas"));
       if (!canvas) {
-        showSendStatus(Помилка не вдалося сформувати полотно сертифіката., error);
+        showSendStatus("Помилка: не вдалося сформувати полотно сертифіката.", "error");
         return;
       }
 
-      const dataUrl = canvas.toDataURL(imagepng);
-      const imageBase64 = dataUrl.replace(^data[^;]+;base64,, ).trim();
+      const dataUrl = canvas.toDataURL("image/png");
+      const imageBase64 = dataUrl.replace(/^data:[^;]+;base64,/, "").trim();
       if (!imageBase64) {
-        showSendStatus(Помилка не вдалося підготувати зображення сертифіката (imageBase64)., error);
+        showSendStatus("Помилка: не вдалося підготувати зображення сертифіката (imageBase64).", "error");
         return;
       }
-      if (estimateBase64DecodedBytes(imageBase64)  MAX_TOTAL_BYTES) {
-        showSendStatus(Помилка розмір файлу сертифіката перевищує 15 МБ., error);
+      if (estimateBase64DecodedBytes(imageBase64) > MAX_TOTAL_BYTES) {
+        showSendStatus("Помилка: розмір файлу сертифіката перевищує 15 МБ.", "error");
         return;
       }
 
       const updatedCertData = {
         ...latestCertData,
         studentName,
-        group meta.groupDisplay,
+        group: meta.groupDisplay,
         teacherEmail,
-        emailSubject meta.emailSubject,
-        filename meta.pngFilename,
+        emailSubject: meta.emailSubject,
+        filename: meta.pngFilename,
         stats
       };
       latestCertData = updatedCertData;
 
       const payload = {
-        workCode WORK_CODE,
+        workCode: WORK_CODE,
         teacherEmail,
-        emailSubject meta.emailSubject,
-        customBody buildCertificateEmailBody(updatedCertData, stats),
-        customHtmlBody buildCertificateEmailHtml(updatedCertData, stats),
-        mimeType imagepng,
-        filename meta.pngFilename,
+        emailSubject: meta.emailSubject,
+        customBody: buildCertificateEmailBody(updatedCertData, stats),
+        customHtmlBody: buildCertificateEmailHtml(updatedCertData, stats),
+        mimeType: "image/png",
+        filename: meta.pngFilename,
         imageBase64
       };
 
-      const btnSend = document.getElementById(btn-send-teacher);
+      const btnSend = document.getElementById("btn-send-teacher");
       if (btnSend) btnSend.disabled = true;
-      showSendStatus(`Надсилання сертифіката на адресу ${teacherEmail}...`, info);
+      showSendStatus(`Надсилання сертифіката на адресу ${teacherEmail}...`, "info");
 
       try {
         const response = await fetch(GAS_WEB_APP_URL, {
-          method POST,
-          headers { Content-Type textplain;charset=utf-8 },
-          body JSON.stringify(payload)
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
         });
         if (!response.ok) throw new Error(`HTTP ${response.status} ${response.statusText}`);
         const rawText = await response.text();
         const result = JSON.parse(rawText);
         if (result && result.ok === true) {
-          const usedSubject = result.subjectUsed  meta.emailSubject;
-          const usedFile = result.filenameUsed  meta.pngFilename;
-          showSendStatus(`Успішно! Лист із сертифікатом надіслано на ${teacherEmail}. Тема ${usedSubject}, файл ${usedFile}.`, success);
+          const usedSubject = result.subjectUsed || meta.emailSubject;
+          const usedFile = result.filenameUsed || meta.pngFilename;
+          showSendStatus(`Успішно! Лист із сертифікатом надіслано на ${teacherEmail}. Тема: ${usedSubject}, файл: ${usedFile}.`, "success");
         } else {
-          showSendStatus(`Помилка надсилання листа на ${teacherEmail} ${(result && (result.error  result.message))  Сервер відхилив запит.}`, error);
+          showSendStatus(`Помилка надсилання листа на ${teacherEmail}: ${(result && (result.error || result.message)) || "Сервер відхилив запит."}`, "error");
         }
       } catch (err) {
-        showSendStatus(`Помилка надсилання сертифіката на ${teacherEmail}. Причина ${err && err.message  err.message  Мережева помилка.}`, error);
+        showSendStatus(`Помилка надсилання сертифіката на ${teacherEmail}. Причина: ${err && err.message ? err.message : "Мережева помилка."}`, "error");
       } finally {
         if (btnSend) btnSend.disabled = false;
       }
@@ -2058,34 +2058,34 @@ body
 
     function resetPractice(btn) {
       let hasAnyAnswer = false;
-      for (let i = 0; i  DOCUMENTS.length; i++) {
-        const ans = appState.answers[DOCUMENTS[i].id]  {};
-        for (let c = 0; c  CRITERIA_META.length; c++) {
+      for (let i = 0; i < DOCUMENTS.length; i++) {
+        const ans = appState.answers[DOCUMENTS[i].id] || {};
+        for (let c = 0; c < CRITERIA_META.length; c++) {
           if (ans[CRITERIA_META[c].key]) hasAnyAnswer = true;
         }
       }
-      if (!appState.isChecked && hasAnyAnswer && btn && btn.dataset.armed !== true) {
-        btn.dataset.armed = true;
-        const spanEl = btn.querySelector(span);
-        if (spanEl) spanEl.textContent = Підтвердити скидання;
+      if (!appState.isChecked && hasAnyAnswer && btn && btn.dataset.armed !== "true") {
+        btn.dataset.armed = "true";
+        const spanEl = btn.querySelector("span");
+        if (spanEl) spanEl.textContent = "Підтвердити скидання";
         return;
       }
       if (btn) {
-        btn.dataset.armed = false;
-        const spanEl = btn.querySelector(span);
-        if (spanEl) spanEl.textContent = Переробити;
+        btn.dataset.armed = "false";
+        const spanEl = btn.querySelector("span");
+        if (spanEl) spanEl.textContent = "Переробити";
       }
 
       appState.answers = createEmptyAnswers();
       appState.isChecked = false;
-      appState.checkedDateIso = ;
+      appState.checkedDateIso = "";
       latestCertData = null;
 
-      [validation-banner, send-status-banner, export-status-msg].forEach((id) = {
+      ["validation-banner", "send-status-banner", "export-status-msg"].forEach((id) => {
         const el = document.getElementById(id);
         if (el) {
-          el.textContent = ;
-          el.classList.add(hidden);
+          el.textContent = "";
+          el.classList.add("hidden");
         }
       });
 
@@ -2094,48 +2094,48 @@ body
       renderResults();
       updateProgress();
       saveState();
-      const taskHeading = document.getElementById(task-heading);
-      if (taskHeading) taskHeading.scrollIntoView({ behavior smooth, block start });
+      const taskHeading = document.getElementById("task-heading");
+      if (taskHeading) taskHeading.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
     function printCertificate() { window.print(); }
 
     function showExportMessage(text) {
-      const el = document.getElementById(export-status-msg);
+      const el = document.getElementById("export-status-msg");
       if (!el) return;
       el.textContent = text;
-      el.classList.remove(hidden);
+      el.classList.remove("hidden");
     }
 
     function buildCertificateCanvas(stats, targetCanvas) {
       const dateDisplay = formatUkrainianDate(appState.checkedDateIso);
       const certCode = buildCertificateCode(appState.fullName, appState.studentClass, appState.checkedDateIso);
       const cs = getComputedStyle(document.documentElement);
-      const bg = cs.getPropertyValue(--background).trim()  #ffffff;
-      const surfaceLow = cs.getPropertyValue(--surface-container-low).trim()  #f3f2f1;
-      const ink = cs.getPropertyValue(--on-surface).trim()  #0b0c0c;
-      const muted = cs.getPropertyValue(--on-surface-variant).trim()  #505a5f;
-      const primary = cs.getPropertyValue(--primary).trim()  #162e51;
-      const tertiary = cs.getPropertyValue(--tertiary).trim()  #1a569e;
-      const positive = cs.getPropertyValue(--positive).trim()  #00703c;
-      const errColor = cs.getPropertyValue(--error).trim()  #d4351c;
-      const borderCol = cs.getPropertyValue(--outline-variant).trim()  #b1b4b6;
+      const bg = cs.getPropertyValue("--background").trim() || "#ffffff";
+      const surfaceLow = cs.getPropertyValue("--surface-container-low").trim() || "#f3f2f1";
+      const ink = cs.getPropertyValue("--on-surface").trim() || "#0b0c0c";
+      const muted = cs.getPropertyValue("--on-surface-variant").trim() || "#505a5f";
+      const primary = cs.getPropertyValue("--primary").trim() || "#162e51";
+      const tertiary = cs.getPropertyValue("--tertiary").trim() || "#1a569e";
+      const positive = cs.getPropertyValue("--positive").trim() || "#00703c";
+      const errColor = cs.getPropertyValue("--error").trim() || "#d4351c";
+      const borderCol = cs.getPropertyValue("--outline-variant").trim() || "#b1b4b6";
 
       const width = 1240;
       const padding = 64;
-      const innerW = width - padding  2;
-      const canvas = targetCanvas  document.getElementById(certificate-canvas)  document.createElement(canvas);
-      const ctx = canvas.getContext(2d);
+      const innerW = width - padding * 2;
+      const canvas = targetCanvas || document.getElementById("certificate-canvas") || document.createElement("canvas");
+      const ctx = canvas.getContext("2d");
       if (!ctx) return null;
 
-      const wrapText = (text, maxW, fontSpec) = {
+      const wrapText = (text, maxW, fontSpec) => {
         ctx.font = fontSpec;
-        const words = String(text).split( );
+        const words = String(text).split(" ");
         const linesOut = [];
-        let cur = ;
-        for (let i = 0; i  words.length; i++) {
-          const test = cur  `${cur} ${words[i]}`  words[i];
-          if (ctx.measureText(test).width  maxW && cur) {
+        let cur = "";
+        for (let i = 0; i < words.length; i++) {
+          const test = cur ? `${cur} ${words[i]}` : words[i];
+          if (ctx.measureText(test).width > maxW && cur) {
             linesOut.push(cur);
             cur = words[i];
           } else {
@@ -2147,15 +2147,15 @@ body
       };
 
       let yCursor = 290;
-      for (let i = 0; i  stats.docResults.length; i++) {
+      for (let i = 0; i < stats.docResults.length; i++) {
         const dr = stats.docResults[i];
         yCursor += 52;
-        for (let j = 0; j  dr.criteriaDetails.length; j++) {
+        for (let j = 0; j < dr.criteriaDetails.length; j++) {
           const cd = dr.criteriaDetails[j];
           const textLine = cd.isOk
-             `${cd.label} — ${cd.chosenLabel}`
-             `${cd.label} — обрано «${cd.chosenLabel}»  правильно «${cd.correctLabel}»`;
-          yCursor += wrapText(textLine, innerW - 140, 17px Inter, sans-serif).length  24 + 8;
+            ? `${cd.label} — ${cd.chosenLabel}`
+            : `${cd.label} — обрано: «${cd.chosenLabel}» | правильно: «${cd.correctLabel}»`;
+          yCursor += wrapText(textLine, innerW - 140, "17px Inter, sans-serif").length * 24 + 8;
         }
         yCursor += 26;
       }
@@ -2173,15 +2173,15 @@ body
       ctx.fillRect(24, 24, width - 48, 14);
 
       ctx.fillStyle = tertiary;
-      ctx.font = 700 15px Inter, sans-serif;
+      ctx.font = "700 15px Inter, sans-serif";
       ctx.fillText(`ІНФОРМАТИКА · 10–11 КЛАСИ · УРОК ${WORK_CODE} · ЗАВДАННЯ`, padding, 80);
 
       ctx.fillStyle = ink;
-      ctx.font = 800 34px Inter, sans-serif;
-      ctx.fillText(СЕРТИФІКАТ ПРОХОДЖЕННЯ ПРАКТИЧНОЇ РОБОТИ, padding, 126);
+      ctx.font = "800 34px Inter, sans-serif";
+      ctx.fillText("СЕРТИФІКАТ ПРОХОДЖЕННЯ ПРАКТИЧНОЇ РОБОТИ", padding, 126);
 
       ctx.fillStyle = muted;
-      ctx.font = 400 18px Inter, sans-serif;
+      ctx.font = "400 18px Inter, sans-serif";
       ctx.fillText(`«${WORK_CODE}. Поняття документу. Призначення та класифікація документів. Документообіг»`, padding, 160);
 
       ctx.fillStyle = surfaceLow;
@@ -2190,51 +2190,51 @@ body
       ctx.fillRect(padding, 184, 6, 94);
 
       ctx.fillStyle = muted;
-      ctx.font = 700 13px Inter, sans-serif;
-      ctx.fillText(УЧЕНЬ  УЧЕНИЦЯ, padding + 24, 212);
-      ctx.fillText(КЛАС  ГРУПА, padding + 420, 212);
-      ctx.fillText(ДАТА, padding + 580, 212);
-      ctx.fillText(РЕЗУЛЬТАТ, padding + 820, 212);
+      ctx.font = "700 13px Inter, sans-serif";
+      ctx.fillText("УЧЕНЬ / УЧЕНИЦЯ", padding + 24, 212);
+      ctx.fillText("КЛАС / ГРУПА", padding + 420, 212);
+      ctx.fillText("ДАТА", padding + 580, 212);
+      ctx.fillText("РЕЗУЛЬТАТ", padding + 820, 212);
 
-      const groupLabel = (appState.studentClass  ).trim()  Без класу;
+      const groupLabel = (appState.studentClass || "").trim() || "Без класу";
       ctx.fillStyle = ink;
-      ctx.font = 700 20px Inter, sans-serif;
+      ctx.font = "700 20px Inter, sans-serif";
       ctx.fillText(appState.fullName.trim().slice(0, 30), padding + 24, 246);
       ctx.fillText(groupLabel.slice(0, 14), padding + 420, 246);
       ctx.fillText(dateDisplay, padding + 580, 246);
-      ctx.fillText(`${stats.totalCorrect}${stats.totalCriteria} (${stats.percent}%) · ${stats.taskScore.toFixed(1)}6,0 б.`, padding + 820, 246);
+      ctx.fillText(`${stats.totalCorrect}/${stats.totalCriteria} (${stats.percent}%) · ${stats.taskScore.toFixed(1)}/6,0 б.`, padding + 820, 246);
 
       let y = 316;
       ctx.fillStyle = ink;
-      ctx.font = 800 20px Inter, sans-serif;
-      ctx.fillText(Детальна розшифровка результатів за документами і критеріями, padding, y);
+      ctx.font = "800 20px Inter, sans-serif";
+      ctx.fillText("Детальна розшифровка результатів за документами і критеріями:", padding, y);
       y += 28;
 
-      for (let i = 0; i  stats.docResults.length; i++) {
+      for (let i = 0; i < stats.docResults.length; i++) {
         const dr = stats.docResults[i];
         ctx.fillStyle = primary;
         ctx.fillRect(padding, y, innerW, 38);
         ctx.fillStyle = bg;
-        ctx.font = 700 17px Inter, sans-serif;
+        ctx.font = "700 17px Inter, sans-serif";
         ctx.fillText(`${i + 1}. ${dr.title}`, padding + 14, y + 25);
-        ctx.textAlign = right;
-        ctx.fillText(`${dr.correctCount}${dr.totalCount} критеріїв · ${dr.blockPoints.toFixed(2).replace(., ,)}  1,50 бала`, width - padding - 14, y + 25);
-        ctx.textAlign = left;
+        ctx.textAlign = "right";
+        ctx.fillText(`${dr.correctCount}/${dr.totalCount} критеріїв · ${dr.blockPoints.toFixed(2).replace(".", ",")} / 1,50 бала`, width - padding - 14, y + 25);
+        ctx.textAlign = "left";
         y += 52;
 
-        for (let j = 0; j  dr.criteriaDetails.length; j++) {
+        for (let j = 0; j < dr.criteriaDetails.length; j++) {
           const cd = dr.criteriaDetails[j];
-          ctx.fillStyle = cd.isOk  positive  errColor;
-          ctx.font = 700 15px Inter, sans-serif;
-          ctx.fillText(cd.isOk  [OK]  [ПОМИЛКА], padding + 8, y);
+          ctx.fillStyle = cd.isOk ? positive : errColor;
+          ctx.font = "700 15px Inter, sans-serif";
+          ctx.fillText(cd.isOk ? "[OK]" : "[ПОМИЛКА]", padding + 8, y);
 
           const textLine = cd.isOk
-             `${cd.label} ${cd.chosenLabel}`
-             `${cd.label} обрано «${cd.chosenLabel}» - правильно «${cd.correctLabel}»`;
-          const wrapped = wrapText(textLine, innerW - 120, 16px Inter, sans-serif);
+            ? `${cd.label}: ${cd.chosenLabel}`
+            : `${cd.label}: обрано «${cd.chosenLabel}» -> правильно «${cd.correctLabel}»`;
+          const wrapped = wrapText(textLine, innerW - 120, "16px Inter, sans-serif");
           ctx.fillStyle = ink;
-          ctx.font = 400 16px Inter, sans-serif;
-          for (let w = 0; w  wrapped.length; w++) {
+          ctx.font = "400 16px Inter, sans-serif";
+          for (let w = 0; w < wrapped.length; w++) {
             ctx.fillText(wrapped[w], padding + 106, y);
             y += 23;
           }
@@ -2251,11 +2251,11 @@ body
       }
 
       ctx.fillStyle = muted;
-      ctx.font = 400 14px Inter, sans-serif;
-      ctx.fillText(Нормативна основа ДСТУ 27322023, ДСТУ 41632020, Перелік № 5785, padding, height - 50);
-      ctx.textAlign = right;
-      ctx.fillText(`Код протоколу ${certCode}`, width - padding, height - 50);
-      ctx.textAlign = left;
+      ctx.font = "400 14px Inter, sans-serif";
+      ctx.fillText("Нормативна основа: ДСТУ 2732:2023, ДСТУ 4163:2020, Перелік № 578/5", padding, height - 50);
+      ctx.textAlign = "right";
+      ctx.fillText(`Код протоколу: ${certCode}`, width - padding, height - 50);
+      ctx.textAlign = "left";
       return canvas;
     }
 
@@ -2267,43 +2267,43 @@ body
       const certCode = buildCertificateCode(appState.fullName, appState.studentClass, appState.checkedDateIso);
 
       const lines = [
-        СЕРТИФІКАТ ПРОХОДЖЕННЯ ПРАКТИЧНОЇ РОБОТИ,
-        ====================================================================,
-        `Практична робота ${WORK_CODE}. Поняття документу. Призначення та класифікація документів. Документообіг`,
-        `Учень  учениця ${appState.fullName.trim()}`,
-        `Клас  група ${meta.groupDisplay}`,
-        `Дата виконання ${dateDisplay}`,
-        `Код протоколу ${certCode}`,
-        `Загальний результат ${stats.totalCorrect} із ${stats.totalCriteria} критеріїв (${stats.percent}%)`,
-        `Бал за завдання (КТП) ${stats.taskScore.toFixed(1)} із 6,0 балів`,
-        `Еквівалент у 12-бальній шкалі ${stats.twelveScale} із 12`,
-        ,
-        ДЕТАЛЬНА РОЗШИФРОВКА РЕЗУЛЬТАТІВ,
-        --------------------------------------------------------------------
+        "СЕРТИФІКАТ ПРОХОДЖЕННЯ ПРАКТИЧНОЇ РОБОТИ",
+        "====================================================================",
+        `Практична робота: ${WORK_CODE}. Поняття документу. Призначення та класифікація документів. Документообіг`,
+        `Учень / учениця: ${appState.fullName.trim()}`,
+        `Клас / група: ${meta.groupDisplay}`,
+        `Дата виконання: ${dateDisplay}`,
+        `Код протоколу: ${certCode}`,
+        `Загальний результат: ${stats.totalCorrect} із ${stats.totalCriteria} критеріїв (${stats.percent}%)`,
+        `Бал за завдання (КТП): ${stats.taskScore.toFixed(1)} із 6,0 балів`,
+        `Еквівалент у 12-бальній шкалі: ${stats.twelveScale} із 12`,
+        "",
+        "ДЕТАЛЬНА РОЗШИФРОВКА РЕЗУЛЬТАТІВ:",
+        "--------------------------------------------------------------------"
       ];
 
-      for (let i = 0; i  stats.docResults.length; i++) {
+      for (let i = 0; i < stats.docResults.length; i++) {
         const dr = stats.docResults[i];
-        lines.push(`${i + 1}. ${dr.title} — ${dr.correctCount}${dr.totalCount} (${dr.blockPoints.toFixed(2)}  1.50 бала)`);
-        lines.push(`   Зразок ${dr.sampleName}`);
-        for (let j = 0; j  dr.criteriaDetails.length; j++) {
+        lines.push(`${i + 1}. ${dr.title} — ${dr.correctCount}/${dr.totalCount} (${dr.blockPoints.toFixed(2)} / 1.50 бала)`);
+        lines.push(`   Зразок: ${dr.sampleName}`);
+        for (let j = 0; j < dr.criteriaDetails.length; j++) {
           const cd = dr.criteriaDetails[j];
           lines.push(
             cd.isOk
-               `   [+] ${cd.label} ${cd.chosenLabel}`
-               `   [-] ${cd.label} обрано «${cd.chosenLabel}»  правильно «${cd.correctLabel}»`
+              ? `   [+] ${cd.label}: ${cd.chosenLabel}`
+              : `   [-] ${cd.label}: обрано «${cd.chosenLabel}» | правильно «${cd.correctLabel}»`
           );
         }
-        lines.push();
+        lines.push("");
       }
 
-      const content = lines.join(n);
+      const content = lines.join("\n");
       const filename = meta.txtFilename;
 
-      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === function) {
-        window.notebookAppApi.triggerFileDownload({ content, contentType textplain, encoding UTF-8, filename });
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === "function") {
+        window.notebookAppApi.triggerFileDownload({ content, contentType: "text/plain", encoding: "UTF-8", filename });
       } else {
-        fallbackBlobDownload(new Blob([content], { type textplain;charset=utf-8 }), filename);
+        fallbackBlobDownload(new Blob([content], { type: "text/plain;charset=utf-8" }), filename);
       }
       showExportMessage(`Текстовий протокол «${filename}» сформовано.`);
     }
@@ -2312,47 +2312,47 @@ body
       if (!appState.isChecked) return;
       const stats = computeResults();
       const meta = buildStandardArtifactsMeta(stats);
-      const canvas = buildCertificateCanvas(stats, document.getElementById(certificate-canvas));
+      const canvas = buildCertificateCanvas(stats, document.getElementById("certificate-canvas"));
       if (!canvas) return;
 
       const filename = meta.pngFilename;
-      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === function) {
-        const base64 = canvas.toDataURL(imagepng).split(,)[1];
-        window.notebookAppApi.triggerFileDownload({ content base64, contentType imagepng, encoding base64, filename });
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === "function") {
+        const base64 = canvas.toDataURL("image/png").split(",")[1];
+        window.notebookAppApi.triggerFileDownload({ content: base64, contentType: "image/png", encoding: "base64", filename });
         showExportMessage(`Зображення сертифіката «${filename}» завантажено.`);
       } else {
-        canvas.toBlob((blob) = {
+        canvas.toBlob((blob) => {
           if (blob) {
             fallbackBlobDownload(blob, filename);
             showExportMessage(`Зображення сертифіката «${filename}» сформовано.`);
           }
-        }, imagepng);
+        }, "image/png");
       }
     }
 
     function fallbackBlobDownload(blob, filename) {
       const url = URL.createObjectURL(blob);
-      const a = document.createElement(a);
+      const a = document.createElement("a");
       a.href = url;
       a.download = filename;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-      setTimeout(() = URL.revokeObjectURL(url), 1000);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
     function escapeHtml(text) {
       return String(text)
-        .replace(&g, &amp;)
-        .replace(g, &lt;)
-        .replace(g, &gt;)
-        .replace(g, &quot;)
-        .replace('g, &#39;);
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
     }
 
     function refreshIcons() {
       try {
-        if (window.lucide && typeof window.lucide.createIcons === function) {
+        if (window.lucide && typeof window.lucide.createIcons === "function") {
           window.lucide.createIcons();
         }
       } catch (e) {}
@@ -2360,37 +2360,37 @@ body
 
     async function initApp() {
       try {
-        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === function) {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === "function") {
           const saved = await window.notebookAppApi.getAppState();
-          if (saved && typeof saved === object) {
-            if (typeof saved.fullName === string) appState.fullName = saved.fullName;
-            if (typeof saved.studentClass === string) appState.studentClass = saved.studentClass;
-            if (typeof saved.teacherEmail === string) appState.teacherEmail = saved.teacherEmail;
-            if (saved.answers && typeof saved.answers === object) {
-              for (let i = 0; i  DOCUMENTS.length; i++) {
+          if (saved && typeof saved === "object") {
+            if (typeof saved.fullName === "string") appState.fullName = saved.fullName;
+            if (typeof saved.studentClass === "string") appState.studentClass = saved.studentClass;
+            if (typeof saved.teacherEmail === "string") appState.teacherEmail = saved.teacherEmail;
+            if (saved.answers && typeof saved.answers === "object") {
+              for (let i = 0; i < DOCUMENTS.length; i++) {
                 const docId = DOCUMENTS[i].id;
-                if (saved.answers[docId] && typeof saved.answers[docId] === object) {
+                if (saved.answers[docId] && typeof saved.answers[docId] === "object") {
                   appState.answers[docId] = Object.assign({}, appState.answers[docId], saved.answers[docId]);
                 }
               }
             }
-            if (typeof saved.isChecked === boolean) appState.isChecked = saved.isChecked;
-            if (typeof saved.checkedDateIso === string) appState.checkedDateIso = saved.checkedDateIso;
+            if (typeof saved.isChecked === "boolean") appState.isChecked = saved.isChecked;
+            if (typeof saved.checkedDateIso === "string") appState.checkedDateIso = saved.checkedDateIso;
           }
         }
       } catch (err) {}
 
-      const regSelect = document.getElementById(input-teacher-email);
-      const certSelect = document.getElementById(cert-teacher-email);
+      const regSelect = document.getElementById("input-teacher-email");
+      const certSelect = document.getElementById("cert-teacher-email");
       if (regSelect) {
-        regSelect.addEventListener(change, () = {
+        regSelect.addEventListener("change", () => {
           clearModalFieldErrors();
-          syncTeacherSelectors(regSelect.value, input-teacher-email);
+          syncTeacherSelectors(regSelect.value, "input-teacher-email");
         });
       }
       if (certSelect) {
-        certSelect.addEventListener(change, () = {
-          syncTeacherSelectors(certSelect.value, cert-teacher-email);
+        certSelect.addEventListener("change", () => {
+          syncTeacherSelectors(certSelect.value, "cert-teacher-email");
         });
       }
 
@@ -2401,17 +2401,17 @@ body
       refreshIcons();
 
       try {
-        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === function) {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === "function") {
           window.notebookAppApi.notifyAppReady();
         }
       } catch (e) {}
     }
 
-    if (document.readyState === loading) {
-      document.addEventListener(DOMContentLoaded, initApp);
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initApp);
     } else {
       initApp();
     }
-  script
-body
-html
+  </script>
+</body>
+</html>
